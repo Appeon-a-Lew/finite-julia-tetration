@@ -1,0 +1,1928 @@
+% Typeset with pdfLaTeX after generating the two vector plates with figures.py.
+% The source distribution includes both plates.
+\documentclass[11pt,a4paper]{article}
+\def\DoNotLoadEpstopdf{} % All plates are vector PDFs.
+% Keep the PDF identifier independent of the local build path.
+\ifdefined\pdftrailerid
+  \edef\PaperDigest{\pdfmdfivesum{\pdfmdfivesum file {\jobname.tex}%
+    \pdfmdfivesum file {welding.pdf}\pdfmdfivesum file {tip-bands.pdf}}}
+  \pdftrailerid{[<\PaperDigest> <\PaperDigest>]}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage[final]{microtype}
+\usepackage[margin=28mm,top=29mm,bottom=29mm,headheight=22pt,headsep=15pt,footskip=26pt]{geometry}
+\usepackage{graphicx,booktabs,array,enumitem,xcolor,fancyhdr,titlesec}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{teal}{HTML}{08646A}
+\definecolor{rust}{HTML}{A04322}
+\definecolor{muted}{HTML}{435865}
+\hypersetup{pdftitle={Kneser's Tetration from Finite Julia Systems},
+ pdfauthor={Enes Unal},pdfsubject={Convergence of the finite Julia systems for the exponential},
+ pdfkeywords={tetration, Abel equation, Julia equation, Kneser, Paulsen, conformal welding, Lean},
+ colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,
+ bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textsc{Enes Unal}}
+\fancyhead[R]{\small\color{muted}Kneser's Tetration from Finite Julia Systems}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!45}\leaders\hrule height \headrulewidth\hfill}}
+\titleformat{\section}{\color{ink}\large\bfseries}{\thesection.}{.6em}{}
+\titleformat{\subsection}{\color{ink}\normalsize\bfseries}{\thesubsection.}{.55em}{}
+\titlespacing*{\section}{0pt}{2.35ex plus .8ex minus .3ex}{1.05ex}
+\titlespacing*{\subsection}{0pt}{1.85ex plus .7ex minus .3ex}{.65ex}
+\setlist{itemsep=.35ex,topsep=.6ex,parsep=0pt,leftmargin=1.7em}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\jot}{4pt}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\allowdisplaybreaks[1]
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{rem}{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\U}{\mathbb D}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\I}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\om}{\Omega}
+\newcommand{\co}{\mathcal U}
+\newcommand{\sph}{\widehat{\C}}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\code}[1]{{\small\ttfamily\detokenize{#1}}}
+\newcommand{\DOI}[1]{\href{https://doi.org/#1}{\texttt{\small #1}}}
+\newcommand{\tr}{\mathcal T}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\jump}{2\pi\I}
+\newcommand{\ds}{\displaystyle}
+\newcommand{\place}[3]{\put(#1,#2){\makebox(0,0){\small #3}}}
+\newcommand{\seacol}[1]{\textcolor{teal}{#1}}
+\newcommand{\rustcol}[1]{\textcolor{rust}{#1}}
+\newcommand{\file}[1]{\code{#1.lean}}
+\newcommand{\refsec}[1]{Section~\ref{#1}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\color{teal}\textsc{Preprint}\hfill 17 December 2026}\par
+\vspace{2pt}
+{\color{teal}\hrule height .7pt}
+\vspace{15pt}
+\begin{center}
+{\color{ink}\fontsize{23}{26}\selectfont\bfseries
+Kneser's Tetration\\[2pt] from Finite Julia Systems\par}
+\vspace{10pt}
+{\large Enes Unal\par}
+\end{center}
+\vspace{5pt}
+\begin{list}{}{\leftmargin=1.55em\rightmargin=1.55em\topsep=0pt}
+\item\small
+\textbf{Abstract.}
+For each $n\ge1$ let $p_n$ be the polynomial of degree at most $n$ with
+$p_n(0)=1$ and $\ee^{-z}p_n(\ee^z)-p_n(z)=O(z^n)$ at zero.
+We prove that these finite Julia systems of Paulsen select the normalized
+Kneser field $A'(1)/A'$, locally uniformly on a complex neighborhood of
+$[0,1]$. In particular every fixed Taylor coefficient converges.
+Normalizing the integral of $1/p_n$, inverting on $[0,1]$ and using the
+exponential recurrence gives uniform convergence to Kneser's real
+base-$e$ tetration on every compact subset of $(-2,\infty)$.
+The main estimate bounds both polynomial traces in a pair of conformal
+charts. At a fixed point, reflection cancels the finite-degree factors
+exactly. A positive Fourier multiplier excludes concentration at the
+inverse-degree scale. The result requires no growth assumption on the
+circle through the fixed points, where the polynomials in fact grow
+exponentially in maximum modulus. The main theorems and the passage
+to tetration are formalized in Lean~4.
+\end{list}
+\vspace{6pt}
+\noindent{\small\textit{Keywords.} Fractional iteration, Julia equation, Abel functions, conformal welding, tetration.}
+\par
+\section{The finite systems and their limit}\label{sec:intro}
+
+Write $E(z)=\exp z$. A real Abel coordinate $A$ for $E$ satisfies
+$A(Ez)=A(z)+1$. With the normalization $A(1)=0$, its local inverse
+gives a tetration $T$ with $T(0)=1$ and $T(h+1)=E(T(h))$.
+The choice of coordinate matters. Even on the real line, a small periodic
+perturbation of the height can preserve the translation law. Kneser's
+construction \cite{K} singles out a real analytic choice by complex
+uniformization. We use the fixed-point-pair description of Trappmann
+and Kouznetsov \cite[\S4, Theorem~5]{TK}.
+
+Paulsen \cite[pp.~86--87]{Pau} considered matching Taylor coefficients
+of Julia's equation. The finite system studied here is
+\begin{equation}\label{eq:finite}
+ \deg p_n\le n,\qquad p_n(0)=1,\qquad
+ r_n(z):=\ee^{-z}p_n(Ez)-p_n(z)=O(z^n)\quad(z\to0).
+\end{equation}
+Multiplication by $\ee^{-z}$ leaves the order of vanishing unchanged.
+The question is whether increasing the cutoff in this particular matrix
+selects a definite solution and, if so, which one. We treat the Julia
+matrix in \cite[p.~87]{Pau}. The direct truncation of Abel's equation
+on the preceding page and the iterative algorithm of Paulsen and
+Cowgill \cite{PC} are separate constructions.
+
+Let $L=a+\I b$ be the fixed point of $E$ with $0<b<\pi/2$, put $R=|L|$
+and write $D_R=\{|z|<R\}$. Thus $R=\ee^a$ and
+\[
+ a=b\cot b=\log(b/\sin b),\qquad
+ L=0.3181315052\ldots+1.3372357014\ldots\,\I .
+\]
+The two expressions for $a$ are strictly decreasing and increasing
+functions of $b$, respectively. On $D_R$ let $A$ denote the normalized
+Kneser coordinate and put $P=A'(1)/A'$. The coordinate is characterized
+precisely in \refsec{sec:abel}.
+
+\begin{thm}[Julia polynomials]\label{thm:interval}
+For every $n\ge1$, \eqref{eq:finite} has exactly one solution in
+$\C[z]$, and it belongs to $\mathbb Q[z]$. There is a connected open set
+$U$ with $[0,1]\subset U\subset D_R$ on which
+\begin{equation}\label{eq:main}
+ p_n\longrightarrow P\qquad\text{locally uniformly}.
+\end{equation}
+In particular the convergence is uniform on $[0,1]$ and, for each fixed
+$j\ge0$, $[z^j]p_n\to P^{(j)}(0)/j!$.
+\end{thm}
+
+For a positive continuous function $p$ on $[0,1]$, define
+\begin{equation}\label{eq:integral}
+ I_p(x)=\int_0^x\frac{\dd t}{p(t)},\qquad c_p=I_p(1),\qquad
+ B_p(x)=\frac{I_p(x)}{c_p},\qquad X_p=B_p^{-1}\colon[0,1]\to[0,1].
+\end{equation}
+Let $\tr_p$ agree with $X_p(h+1)$ on $-1\le h\le0$.
+Extend it by $\tr_p(h+1)=\exp(\tr_p(h))$ in the increasing direction
+and by $\tr_p(h)=\log X_p(h+2)$ on $-2<h<-1$. The endpoints agree
+because $X_p(0)=0$ and $X_p(1)=1$. In particular
+\begin{equation}\label{eq:unit}
+ \boxed{\displaystyle\tr_p(h)=\exp\bigl(X_p(h)\bigr)\qquad(0\le h\le1).}
+\end{equation}
+
+\begin{thm}[Real tetration]\label{thm:tetration}
+For all sufficiently large $n$, $p_n$ is strictly positive on $[0,1]$.
+For those degrees the construction \eqref{eq:integral} is well defined and
+\[
+ c_{p_n}\longrightarrow \frac1{A'(1)},\qquad
+ B_{p_n}\longrightarrow A+1 \quad\text{uniformly on }[0,1].
+\]
+Writing $T_n=\tr_{p_n}$, one has
+\begin{equation}\label{eq:full}
+ \lim_{n\to\infty}\sup_{h\in H}|T_n(h)-T(h)|=0
+ \qquad\text{for every nonempty compact }H\subset(-2,\infty),
+\end{equation}
+where $T$ is Kneser's base-$e$ tetration.
+\end{thm}
+
+The theorems concern the original sequence, in exact arithmetic. For
+example, the unique median of the measure with density proportional to
+$1/p_n$ on $[0,1]$, followed by one exponential, converges to $T(1/2)$.
+Neither a numerical convergence rate nor the correctness of an
+extrapolation scheme is assumed.
+
+\subsection{Why the choice of limit is a problem}
+Differentiation gives $A'(Ez)E(z)=A'(z)$ in the part of $D_R$ where
+$Ez\in D_R$. Hence $P(Ez)=E(z)P(z)$ and $P(0)=P(1)=1$.
+These identities are also satisfied by each of the analytic functions
+\begin{equation}\label{eq:modes}
+ P(z)\left(1+\tfrac12\sin(2\pi k A(z))\right),\qquad k=0,1,2,\ldots .
+\end{equation}
+Their derivatives at one differ by $k\pi A'(1)$ from $P'(1)$.
+Thus local compactness and passage to the Julia equation alone leave
+infinitely many possible limits. The information that distinguishes the
+finite systems comes from the order at zero \emph{and} the degree at infinity.
+
+\subsection{Proof outline and scope}
+We first deduce Theorem~\ref{thm:tetration} from Theorem~\ref{thm:interval}.
+The rest of the paper proves the latter. The crucial domain is a union
+$\co=X(\U)\cup E(X(\U))$, where $\U$ is the open unit disk and $X$ is
+an interior chart. A second chart $Y$ is defined outside the disk.
+The two charts meet along arcs with two different identifications.
+The geometric construction, including its quantitative return estimates,
+is given in \refsec{sec:charts} and Appendix~\ref{app:construction}.
+
+The main analytic argument has three parts. A growth condition on $\co$
+determines a Julia solution up to a scalar. If the condition fails
+uniformly for the polynomials, normalization produces a peak on the circle
+in the chart variable. Away from the two tips the opposite identifications
+exclude the peak. At the tips a rescaling gives two limiting problems,
+according as the degree times the distance stays bounded or tends to
+infinity. Both have only the zero solution.
+
+The restriction to a neighborhood of the interval matters.
+Convergence on all of $D_R$ is false. The companion formalization proves
+that $\max_{|z|=R}|p_n(z)|>s^n$ for some $s>1$ and every sufficiently
+large $n$. No subsequence converges pointwise everywhere on $D_R$.
+We return to this distinction in \refsec{sec:scope}.
+
+\section{From the field to the real function}\label{sec:real}
+
+The distinction between the field and the tetration affects both the
+normalization and the height shift. The normalization $p_n(0)=1$ fixes
+the scale in a linear system. The normalization used to measure a unit
+of height is instead
+\[
+ \int_0^1 \frac{\dd x}{c_{p_n}p_n(x)}=1 .
+\]
+In particular it is $c_{p_n}p_n$ that approximates $1/A'$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tetration} given Theorem~\ref{thm:interval}]
+The coordinate $A$ is real with nonvanishing derivative on $[0,1]$.
+Since $A(0)=-1$ and $A(1)=0$, the derivative is positive there.
+Consequently $P>0$ and
+\begin{equation}\label{eq:trueintegral}
+ I_P(x)=\frac{A(x)+1}{A'(1)},\qquad
+ c:=c_P=\frac1{A'(1)},\qquad B_P=A+1.
+\end{equation}
+All norms in this proof are supremum norms on $[0,1]$.
+Put $m=\min P$, $M=\max P$ and $\varepsilon_n=\norm{p_n-P}$.
+The real polynomials $p_n$ are bounded below by $m/2$ as soon as
+$\varepsilon_n<m/2$. For such $n$,
+\[
+ \norm{I_{p_n}-I_P}\le \norm{1/p_n-1/P}
+       \le 2\varepsilon_n/m^2.
+\]
+It follows that $c_n:=c_{p_n}\to c>0$. Using $0\le B_P\le1$ gives
+\[
+ \norm{B_{p_n}-B_P}
+ \le \frac{\norm{I_{p_n}-I_P}+|c_n-c|}{c_n}
+ \le \frac{4\varepsilon_n}{c_n m^2}.
+\]
+Each $B_{p_n}$ is a strictly increasing bijection of the interval.
+Now $X_P'=cP\circ X_P$, so $X_P$ is Lipschitz with constant $cM$.
+Applying this bound at $B_P(X_{p_n}(h))$ and $h$ gives
+\begin{equation}\label{eq:stability}
+ \norm{X_{p_n}-X_P}\le cM\norm{B_{p_n}-B_P},\qquad
+ \norm{T_n-\tr_P}\le \frac{8\ee M}{m^2}\varepsilon_n
+       \quad(c_n\ge c/2).
+\end{equation}
+The second inequality uses \eqref{eq:unit}.
+
+On $[-1,0]$ one has $A(X_P(h+1))=h$, so $\tr_P$ agrees there with the
+inverse Kneser coordinate. The recurrence determines its continuation
+uniquely. For $h\ge-1$ and $k=\lfloor h+1\rfloor$ the exact formula is
+\[
+ \tr_p(h)=E^{\circ k}\bigl(X_p(h+1-k)\bigr).
+\]
+On a bounded height interval only finitely many continuous maps
+$E^{\circ k}|_{[0,1]}$ occur. For $-2<h<-1$ with $h+2\ge d>0$, the
+arguments of $\log$ are eventually bounded below by $X_P(d)/2>0$.
+Uniform continuity in each of these formulas proves \eqref{eq:full}.
+\end{proof}
+
+Estimate \eqref{eq:stability} propagates an error in the Julia field.
+It gives no estimate of $\varepsilon_n$ as a function of $n$. In particular,
+it does not require any observed pattern in the errors.
+
+\section{Finite algebra and the Kneser coordinate}\label{sec:abel}
+
+\subsection{The matrix}
+Write $p_n(z)=1+\sum_{j=1}^n a_jz^j$. Before multiplication by
+$\ee^{-z}$, the $i$th derivative at zero gives the equations
+\[
+ \sum_{j=1}^n\left(j^i-\mathbf1_{j\le i}\frac{i!}{(i-j)!}\right)a_j
+ =1-\mathbf1_{i=0}\qquad(0\le i<n),
+\]
+where the factorial term is omitted when $j>i$. This is the Julia
+system in \cite[p.~87]{Pau}, with constant coefficient fixed at one.
+The equivalent form \eqref{eq:finite} has matrix $V-S$ and right hand side
+$b_i$ with indices $0\le i,j<n$,
+\begin{equation}\label{eq:matrix}
+ V_{ij}=j^i/i!,\qquad S_{ij}=\mathbf1_{i=j+1},\qquad
+ b_i=\mathbf1_{i=0}-(-1)^i/i!.
+\end{equation}
+Here column $j$ multiplies $a_{j+1}$ and $0^0=1$.
+
+\begin{lem}\label{lem:matrix}
+One has $\det(V-S)\ge1$. In particular the rational polynomials in
+Theorem~\ref{thm:interval} exist uniquely, and $p_n(1)=1$.
+\end{lem}
+\begin{proof}
+The ordinary Vandermonde formula gives $\det V=1$. Every minor of $V$
+is nonnegative. To see this, remove positive row factors and consider
+powers $x_j^{m_i}$ with increasing nonnegative integer exponents and
+increasing positive nodes. Divide each column by $x_j^{m_1}$, then
+subtract the preceding column from each column except the first, working
+from the right. Expand along the first row. Each remaining column is
+the integral of the differentiated powers between consecutive nodes.
+The intervals are ordered, so multilinearity and induction on the size
+give nonnegativity. Continuity allows the first node to be zero.
+
+In the column expansion of $\det(V-S)$, selecting $k$ nonzero columns
+from $-S$ removes rows whose indices exceed the corresponding column
+indices by one. The complementary minor sign is therefore $(-1)^k$.
+It cancels the sign of the selected entries, leaving only nonnegative
+terms, including $\det V$. The last assertion follows at $z=0$ in
+\eqref{eq:finite}.
+\end{proof}
+
+\subsection{A half-open fundamental region}
+Write $D_R^+=D_R\cap\HH$, where $\HH=\{\Im z>0\}$. The specification
+of $A$ used here is
+\begin{enumerate}[label=(\roman*)]
+\item $A$ is holomorphic without critical points on $D_R$,
+$A(\bar z)=\conj{A(z)}$ and $A(1)=0$.
+\item $A(Ez)=A(z)+1$ for $z\in D_R$ with $\Re z<a$.
+\item $w_A=\exp(\jump A)$ is injective on
+$C=\{z\in D_R:\Re z\ge a\}$.
+\end{enumerate}
+The straight edge of $C$ is paired by $E$ with the missing circular
+edge. Adjoining the open circular edge gives the initial region of
+\cite[(10), Theorem~5]{TK} at base $\ee$, with the additive constant
+chosen so that $A(1)=0$. In Kneser's construction the two side images
+are disjoint proper curves differing by one. The region between them,
+with just the first edge included, contains no two distinct points
+differing by an integer. This gives (iii). In particular
+the name Kneser refers here to a specified analytic solution, independently
+of any numerical implementation.
+
+Every point of $D_R$ reaches $C$ in finitely many forward steps inside
+the disk. Indeed, as long as $\Re z<a$ one has $|Ez|<R$. In an infinite
+orbit avoiding $C$, all terms after the first have positive real part
+since $R<\pi/2$. Thus $|\Im z_j|>\arccos a>1$ for $j\ge1$ by
+$\Re z_{j+1}<a$, and the sign is constant. The principal logarithm
+$\operatorname{Log}$ contracts the corresponding closed half-plane in
+Euclidean distance with constant $1/\arccos a$. This follows by integrating
+$1/z$ on line segments. The half-plane contains $L$ or $\bar L$, since
+$\cos b=a/R<a$. Iterating the estimate backwards forces $z_1$ to be the
+fixed point, which lies outside the open disk. This also proves that the
+Abel germ on the cap extends to $D_R$ by finite pullback. Compatibility
+at the straight edge follows from the edge identification.
+
+We record the cylinder description that will be used below.
+\begin{lem}\label{lem:cyl}
+The function $w_A$ maps $D_R^+$ onto $\U\setminus\{0\}$ and separates
+the representatives in $C\cap\HH$. The conditions (i)--(iii) determine
+$A$ uniquely.
+\end{lem}
+\begin{proof}
+By (i) and the values at zero and one, $\Im A>0$ just above the real
+segment. On $C\cap\HH$, $|w_A|$ cannot equal one. Otherwise the reflected
+point would have the same $w_A$ value, contrary to (iii). Connectedness
+and finite pullback give $0<|w_A|<1$ throughout $D_R^+$.
+
+For clarity, the upper end of the cap after identification is a puncture.
+Take a local linearizing coordinate $\chi$ with a simple zero at $L$ and
+$\chi(Ez)=L\chi(z)$. On the sector of the cap, $\log\chi$ changes by
+$L$ between paired points, using the opening angle $b$ and $\operatorname{Log}L=L$.
+In $\log\chi/L$ the two edge curves are translates by one. On the
+straight edge at distance $s$ from $L$ the imaginary part has derivative
+$-b/(R^2s)+O(1)$ with respect to $s$. Hence every sufficiently high
+horizontal line cuts out one interval of length one. Exponentiation by
+$\exp(\jump\,\cdot)$ gives the asserted punctured chart. In it the bounded
+injective function $w_A$ has a removable singularity, with a simple zero.
+Indeed a nonzero end value would make the winding about zero trivial,
+whereas the Abel increment along one traverse is one.
+
+A sequence in the upper half-cap leaving compact subsets of the glued
+surface thus has accumulation only at the puncture or the real edge,
+where $|w_A|$ tends to zero or one, respectively. The image is both open
+and relatively closed in the punctured disk. Two such parametrizations
+differ by a disk automorphism fixing zero, hence by a rotation. Their
+Abel coordinates differ by a real constant, which vanishes at one.
+\end{proof}
+
+\subsection{A cylinder before normalization}
+We need to evaluate the cylinder also where $X$ will leave $D_R$.
+Let $\chi$ now be the normalized Koenigs function of $\operatorname{Log}$
+on $\HH$, with $\chi(L)=0$, $\chi'(L)=1$. The inverse multiplier is
+$1/L$ and
+\[
+ \chi(\operatorname{Log} z)=\chi(z)/L .
+\]
+The local function extends univalently to $\HH$ by iteration. Indeed,
+after a disk conjugation carrying $L$ to zero the iterates tend locally
+uniformly to zero by Schwarz's lemma, and $\operatorname{Log}$ is injective
+on $\HH$. Write $\chi(z)=(z-L)\ee^{g(z)}$ with holomorphic $g$ and
+$g(L)=0$. Set
+\begin{equation}\label{eq:ell}
+ \ell(z)=\operatorname{Log}\frac{\operatorname{Log}z-L}{z-L},
+ \qquad
+ g(\operatorname{Log}z)=g(z)-L-\ell(z).
+\end{equation}
+The divided difference at $L$ means $1/L$. Its imaginary part is strictly
+negative everywhere, by integration of $1/z$ along the segment from $L$.
+Thus the indicated branch is analytic and the identity follows by
+exponentiating and evaluating at $L$.
+
+On $D_R$ use the analytic displacement logarithm
+$r_0(z)=\operatorname{Log}((z-L)/(-L))+\operatorname{Log}(-L)$. Define
+\begin{equation}\label{eq:first}
+ \eta_0(z)=\exp\left(\frac{\jump}{L}\bigl(g(z)+r_0(z)\bigr)\right)
+   \quad (z\in D_R^+),\qquad
+ \om=\{0\}\cup\eta_0(D_R^+).
+\end{equation}
+
+\begin{lem}\label{lem:transition}
+There is a conformal bijection $\kappa:\om\to\U$ fixing zero such that
+$\kappa(\eta_0(z))=w_A(z)$ on $D_R^+$.
+\end{lem}
+\begin{proof}
+The relation $r_0(z)=r_0(Ez)+\ell(Ez)$ holds on $D_R^+\cap\{\Re z<a\}$
+by continuity from zero, where the principal arguments agree. Thus
+$\eta_0$ is invariant under each allowed forward step. On the upper cap
+$r_0(z)$ has imaginary part in $[-\pi/2,0)$. If two values of $\eta_0$
+coincide, the two sums $g+r_0$ differ by an integral multiple of $L$.
+By \eqref{eq:ell} and injectivity of $\chi$, one lifted pair $(z,r_0(z))$
+is obtained from the other by iterating
+\[
+ (z,t)\longmapsto(\operatorname{Log}z,t+\ell(z)).
+\]
+The lifted angle strictly decreases. After the first step it is below
+$-\pi/2$, as the real part of $\operatorname{Log}z$ is less than $a$.
+Thus two upper cap representatives must be equal. The puncture coordinate
+in Lemma~\ref{lem:cyl} is precisely $\eta_0$ up to a nonzero factor.
+Consequently the change of coordinates from $\eta_0$ to $w_A$ extends
+conformally at zero and gives the asserted map.
+\end{proof}
+
+\section{Two charts with different edge identifications}\label{sec:charts}
+
+A useful contour for the finite problem must do two jobs. The normalized
+residual can be divided by an $n$th power on the inside. The polynomial
+can be divided by the same power on the outside, provided the exterior
+argument has only a simple pole at infinity. We construct charts so that
+one term of the residual follows the exterior argument while the other
+term returns to the interior.
+
+Write $J_0=\jump$. The constants at the upper tip are
+\begin{equation}\label{eq:period}
+ \lambda=1-\frac{L}{J_0},\qquad
+ K=\frac{J_0}{\lambda}=\sigma+\I\tau,\qquad D=K-J_0,\qquad
+ \alpha=\Re\lambda=1-\frac b{2\pi}.
+\end{equation}
+We use only the following coarse bounds, with decimal endpoints denoting
+rationals,
+\begin{equation}\label{eq:bounds}
+ \tfrac12<\alpha<1,\qquad
+ 0.510\le\sigma\le0.513,\qquad 7.94\le\tau\le7.96.
+\end{equation}
+These follow by substitution from $0.31813<a<0.31814$ and
+$1.33723<b<1.33724$ (see \file{TipSymbol}). In particular $2\pi<\tau<3\pi$.
+For a direct check, $\ee^{t\cot t}\sin t-t$ is positive at
+$1.337235701430$ and negative at $1.337235701431$. Alternating Taylor
+bounds for sine and cosine through degrees 27 and 28 and the degree-24
+exponential series with remainder at most $3x^{25}/25!$ for $0<x<1$
+give these signs by rational arithmetic. Substitution in $a=b\cot b$
+gives the stated bounds for $a$.
+
+\begin{prop}[Geometric input]\label{prop:geo}
+There are $0<\delta<\pi$, $u=\ee^{\I\delta}$ and charts $X,Y$ with
+the following properties. Set
+\[
+ W(w)=\frac{\bar u w-1}{w-\bar u},\qquad
+ d(w)=|(w-u)(w-\bar u)|,\qquad
+ \co=X(\U)\cup E(X(\U)).
+\]
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $X$ is continuous on $\overline{\U}$ and $Y$ on $|w|\ge1$ at
+finite points. They are holomorphic with nonzero derivative on their
+respective sides, including analytic continuation through the circle
+except at $u,\bar u$. The chart $Y$ has a simple pole at infinity.
+Both commute with conjugation and $X(u)=Y(u)=L$.
+\item $X(0)=0$, $X$ is strictly increasing on $[-1,1]$, and
+$X(-1)\le-R$, $a\le X(1)<R$. The set $\co$ is open and connected and
+contains $[0,1]$. For $\Im w>0$, $|w|\le1$, $w\ne u$, one has
+$0<\Im X(w)<\pi$ and $X(w)\ne L$.
+\item The two open arcs of $|w|=1$ cut out by $u,\bar u$ satisfy
+\begin{equation}\label{eq:contact}
+ \begin{array}{c|cc}
+ \text{arc through}&\text{identity of germs}&\text{interior value}\\ \hline
+ -1 & Y=X & E(X(w))\in\co\\
+  1 & Y=E\circ X & X(w)\in\co .
+ \end{array}
+\end{equation}
+\item On the closed upper half-disk except at $u$ there is an analytic
+branch $r=\log(X-L)$, principal on the real diameter. At every regular
+circle point $w$ with $\Im w>0$ there is a $v\in\U\cap\HH$ such that
+for $(w_0,w_1)=(w,v)$ or $(v,w)$,
+\begin{equation}\label{eq:branch}
+ X(w_1)=E(X(w_0)),\qquad r(w_0)=r(w_1)+\ell(X(w_1)).
+\end{equation}
+\item On the upper half of the $w$-plane put $q=\log W(w)$. The interior
+and exterior charts are the restrictions of one function $Z(q)$ on
+$\Re q\le0$ to $0\le\Im q\le\pi$ and $-\pi\le\Im q\le0$, respectively.
+Sufficiently far to the left it has the form
+\begin{equation}\label{eq:form}
+ Z(q)=\psi\bigl(\ee^{\lambda q}c(\ee^q)\bigr),\qquad
+ \psi(0)=L,\quad \psi'(0)c(0)\ne0,\quad E(\psi(\xi))=\psi(L\xi),
+\end{equation}
+where $\psi,c$ are analytic near zero.
+\end{enumerate}
+\end{prop}
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(430,158)
+ \put(0,0){\includegraphics{welding.pdf}}
+ \place{6}{68}{$-1$}
+ \place{70}{69}{$0$}
+ \place{134}{68}{$1$}
+ \place{80}{145}{$u$}
+ \place{80}{13}{$\bar u$}
+ \place{70}{102}{$X(w)$}
+ \place{22}{135}{\seacol{$Y=X$}}
+ \place{132}{135}{\rustcol{$Y=E\circ X$}}
+ \place{175}{92}{$q=\log W(w)$}
+ \place{307}{103}{$Z(q)=X(w)$}
+ \place{307}{55}{$Z(q)=Y(w)$}
+ \place{411}{127}{$\pi\I$}
+ \place{411}{79}{$0$}
+ \place{411}{31}{$-\pi\I$}
+ \place{307}{142}{\rustcol{$Z(x-\pi\I)=E(Z(x+\pi\I))$}}
+ \place{308}{15}{$x=\Re q\longrightarrow-\infty$ at $u$}
+\end{picture}
+\caption{The upper half of the $w$-plane in the logarithmic coordinate
+(schematic). The arc through $-1$ becomes the common line at height zero.
+The two sides of the arc through $1$ become the top and bottom edges.
+The real axis maps to the right edge.}\label{fig:charts}
+\end{figure}
+
+\noindent
+Figure~\ref{fig:charts} shows the two identifications.
+Appendix~\ref{app:construction} constructs the charts and verifies the
+strict returns in \eqref{eq:branch}. The
+geometric input is available separately in Lean as
+\code{FiniteJulia.Preprint.geometry}. It uses no limiting assertion about the
+polynomials. For instance, the real coverage in (b) follows from
+$\exp(X(-1))\le\ee^{-R}<a\le X(1)$. The real intervals in the two
+images overlap, and their union contains $[0,1]$.
+
+\subsection{Two coordinates at a tip}
+The map $W$ is an involution. It interchanges the upper half-plane
+and the disk, taking $u$ to zero. For $s=W(w)$ one has
+\begin{align}
+ |W(s)|^2-1&=\frac{-4\sin\delta\,\Im s}{|s-\bar u|^2},&
+ d(w)&=|s|\,|w-\bar u|^2,\label{eq:mob}\\
+ W(s)\conj{W(\bar s)}&=1.&&\label{eq:reflect}
+\end{align}
+The last identity is used away from zeros and poles. Formula
+\eqref{eq:form} analytically continues $Z$ to the far left of any fixed
+bounded range of heights. It gives $Z(q-J_0)=E(Z(q))$ there since
+$\ee^{-\lambda J_0}=L$. Differentiating at the upper tip gives
+\begin{equation}\label{eq:derivs}
+ |X(w)-L|\asymp |w-u|^\alpha,\qquad
+ |X'(w)|\asymp |w-u|^{\alpha-1},\qquad
+ |Y'(w)|\asymp |w-u|^{\alpha-1}
+\end{equation}
+on the respective closed sides. The conjugate estimates hold at $\bar u$.
+
+For the proof it is useful to remove the analytic unit in \eqref{eq:form}
+\emph{exactly}. Put
+\begin{equation}\label{eq:flat}
+ Z_*(v)=\psi(c(0)\ee^{\lambda v}),\qquad
+ \xi(s)=\lambda^{-1}\operatorname{Log}(c(s)/c(0)).
+\end{equation}
+Then $Z(q)=Z_*(q+\xi(\ee^q))$. The map $s\mapsto s\ee^{\xi(s)}$ has
+derivative one at zero. Its local inverse gives
+$Z_*(v)=Z(v+\widetilde\xi(\ee^v))$ for another analytic function
+$\widetilde\xi$ vanishing at zero. The exact identities are now
+\begin{equation}\label{eq:shifts}
+ Z_*(v+K)=Z_*(v),\qquad Z_*(v+D)=E(Z_*(v)).
+\end{equation}
+Here $\lambda K=J_0$ and $\lambda D=L$. Wherever we use these formulas
+the arguments of $\psi$ lie in its domain. The two small changes of
+variable allow passage between locally bounded families without an
+estimate on the derivatives of the individual polynomials.
+
+\section{Selection of the Kneser field}\label{sec:rigid}
+
+The two charts play asymmetric roles. We first use only the interior
+chart and the returns. This step is the reason that periodic modes
+such as \eqref{eq:modes} cannot survive in the limit.
+
+\begin{prop}[Rigidity on the union of images]\label{prop:rigid}
+Let $f$ be holomorphic on $\co$ and real at its real points. Suppose
+\begin{equation}\label{eq:rigid}
+ f(Ez)=E(z)f(z)\quad(z\in X(\U)),\qquad
+ \sup_{w\in\U} d(w)|f(X(w))|^2<\infty.
+\end{equation}
+Then $f=f(0)P$ near zero. In particular, $f(0)=0$ implies $f=0$ on
+$\co$.
+\end{prop}
+
+\begin{proof}
+Let $V=\{w:|w|\le1,\ \Im w>0,\ w\ne u\}$. On the upper half of the
+closed disk away from $u$ we have an analytic trace $G$ given by
+\[
+ G(w)=f(X(w))\quad\text{or}\quad
+ G(w)=\ee^{-X(w)}f(E(X(w))),
+\]
+using whichever argument is in $\co$. At regular boundary points
+\eqref{eq:contact} supplies one of the formulas on a neighborhood.
+The two agree where both apply, by \eqref{eq:rigid} and analytic
+continuation from the interior. In particular $G$ is real on the
+diameter.
+
+\smallskip
+\noindent\textit{Step 1. Control at the tip.}
+We claim that, on $V$ as $w\to u$,
+\begin{equation}\label{eq:ratio}
+ G(w)=O(|X(w)-L|).
+\end{equation}
+Choose a small $\epsilon>0$ so that
+$\epsilon<\Im D<\pi-2\epsilon$. On
+$\epsilon<\Im v<\pi-\epsilon$, sufficiently far to the left,
+$Z_*(v)$ belongs to $X(\U)$ by the inverse change of variable after
+\eqref{eq:flat}. The function
+\[
+ H(v)=\frac{f(Z_*(v))}{Z_*'(v)}
+\]
+satisfies $H(v+D)=H(v)$ wherever both arguments are in this strip,
+by \eqref{eq:shifts} and differentiation. Also
+$|Z_*'(v)|\asymp|Z_*(v)-L|\asymp\ee^{\alpha\Re v}$. Equations
+\eqref{eq:mob} and \eqref{eq:rigid} give
+\[
+ |H(v)|\le C\exp\bigl(-(\alpha+1/2)\Re v\bigr).
+\]
+The strip has height greater than $\Im D$, so $H$ descends near zero
+in the variable $\zeta=\exp(J_0 v/D)$. Indeed, one can take a closed
+interval of heights of length $\Im D$ strictly inside the strip.
+Its two end lines are identified by $D$, and as $|\zeta|\to0$ the
+real parts of all such representatives tend uniformly to $-\infty$.
+Moreover
+\begin{equation}\label{eq:exponent}
+ \frac{J_0}{D}=\frac{J_0/L}{1/\lambda}=\frac{J_0}{L}-1,\qquad
+ \Re\frac{J_0}{D}=\frac{2\pi b}{R^2}-1>3>\alpha+\tfrac12 .
+\end{equation}
+Thus $|\zeta H|\to0$ and the descended function has a removable
+singularity. In particular $H$ is bounded far to the left.
+
+The same estimate reaches both edges. For $v=q+\xi(\ee^q)$ near
+height zero use $v+D$ in the smaller strip. Near height $\pi$ use
+$v-D$. In the first case Julia's equation applies at $Z_*(v)$ for
+interior $q$, and in the second it applies at $Z_*(v-D)$. In either
+case the quotients by $Z_*'$ agree. By taking $\epsilon$ small and
+$\Re q$ sufficiently negative these shifts cover the omitted collars.
+Continuity of the trace gives \eqref{eq:ratio} also on the edges.
+
+\smallskip
+\noindent\textit{Step 2. Projection to the same cylinder.}
+On $V$ put
+\[
+ \eta(w)=\exp\left(\frac{J_0}{L}\bigl(g(X(w))+r(w)\bigr)\right).
+\]
+It is locally conformal since its logarithmic derivative is
+$(J_0/L) X'\chi'(X)/\chi(X)$. By \eqref{eq:ell} and \eqref{eq:branch}
+the two representatives of every return have the same $\eta$.
+It follows that $\eta(V)=\eta(\U\cap\HH)$ is open.
+Near $u$ the continued $r$ is $\lambda q+O(1)$ by \eqref{eq:form},
+since after factoring out $\ee^{\lambda q}$ the remaining factor
+has a nonzero limit. Equation \eqref{eq:exponent} implies $\eta\to0$.
+
+Near any point of the real diameter, including its ends, there is a
+choice of $S=\operatorname{id}$ or $S=E$ for which
+\begin{equation}\label{eq:real}
+ S(X(w))\in D_R^+,\qquad \eta(w)=\eta_0(S(X(w)))\quad(w\in V)
+\end{equation}
+locally. For $|X|<R$ on the diameter take the identity. When
+$X\le-R$ take $E$, using $0<E(X)<R$ and the principal arguments in
+$r=r_0(E(X))+\ell(E(X))$ on the diameter. This last equality follows
+because the displacements $X-L$ and $E(X)-L$ for real $X$ have arguments
+in $(-\pi,0)$ with negative difference, and extends locally by
+analyticity. The upper bound $X(1)<R$ exhausts the cases.
+
+Thus the part of $\eta(V)$ outside $\om$ is compact. Its preimage
+stays off the real diameter by \eqref{eq:real} and away from the tip
+since $0\in\om$. It is also relatively open in $\sph\setminus\om$.
+This complement is connected by Lemma~\ref{lem:transition}, and the
+part in question misses infinity. It must be empty. Hence
+$\Lambda=\kappa\circ\eta$ is well defined, analytic and nonzero on $V$.
+It tends to zero at the tip and has modulus tending to one on the diameter.
+
+\smallskip
+\noindent\textit{Step 3. A maximum principle with returns.}
+Define the analytic function
+\begin{equation}\label{eq:J}
+ J=\frac{G\Lambda'}{J_0\Lambda X'}
+   =\frac1L\,\frac{G}{X-L}\bigl(1+(X-L)g'(X)\bigr)
+        \frac{\eta\kappa'(\eta)}{\kappa(\eta)} .
+\end{equation}
+It is bounded at the tip by \eqref{eq:ratio} and the simple zero of
+$\kappa$ at zero. At a return with $z=X(w_0)$ and $E(z)=X(w_1)$,
+$G(w_1)=E(z)G(w_0)$. Logarithmic differentiation of
+$\chi(Ez)=L\chi(z)$ in $0<\Im z<\pi$ shows that
+$G\chi'(X)/\chi(X)$ has equal values at the two representatives.
+Consequently both $J$ and $\Lambda$ agree there. Near the diameter
+\eqref{eq:real} gives $J=G\,S'(X)A'(S(X))$, so $\Im J\to0$.
+
+For any $t\in\R$ consider $|\Lambda\exp(\I tJ)|$. It extends
+continuously in modulus to the closed upper half-disk with value one on
+the diameter and zero at $u$. A maximum greater than one on a circular
+arc would also occur in the interior by the return property. The
+maximum principle therefore gives
+\[
+ |\Lambda(w)|\,\ee^{-t\Im J(w)}\le1\qquad(w\in V,\ t\in\R).
+\]
+Letting $t$ tend to either infinity forces $J$ to be real and hence
+constant. At zero one can take $S=\operatorname{id}$. Since $X(0)=0$
+and $X'(0)\ne0$, the resulting identity of germs is
+$f(z)A'(z)=f(0)A'(0)=f(0)A'(1)$. Connectedness of $\co$ proves the
+last assertion.
+\end{proof}
+
+\section{A uniform bound for both polynomial traces}\label{sec:edge}
+
+\begin{thm}[Weighted estimate]\label{thm:edge}
+With the charts of Proposition~\ref{prop:geo}, define
+\begin{equation}\label{eq:edge}
+ B_n^2=\max_{|w|\le1}d(w)
+       \max\bigl\{|p_n(X(w))|^2,\ |p_n(E(X(w)))|^2\bigr\}.
+\end{equation}
+Then $\sup_{n\ge1} B_n<\infty$.
+\end{thm}
+
+The estimate is on two specific images of the disk. In particular the
+polynomial near the fixed point is tested only along the approaches
+provided by the charts. The proof will occupy this and the next three
+sections.
+
+\subsection{Normalization at a maximum}
+Both maxima in \eqref{eq:edge} can be taken on $|w|=1$ by applying
+the maximum principle to $(w-u)(w-\bar u)$ times the square of each
+trace. Suppose, to the contrary, that $B_{n_i}\to\infty$ with
+$n_i\to\infty$. Choose maximizing points $w_i$ on the circle and set
+\[
+ f_i=p_{n_i}/B_{n_i},\qquad
+ c_i(w)=\frac{f_i(X(w))-\ee^{-X(w)}f_i(E(X(w)))}{w^{n_i}},\qquad
+ h_i(w)=\frac{f_i(Y(w))}{w^{n_i}} .
+\]
+The first quotient is holomorphic inside, including zero by
+\eqref{eq:finite} and $X(0)=0$. The second is holomorphic outside,
+including infinity by the degree bound. The circle inequalities and
+the maximum principle give
+\begin{equation}\label{eq:insideout}
+ d(w)|c_i(w)|^2\le C\quad (|w|\le1),\qquad
+ d(w)|h_i(w)|^2\le |w|^2\quad (|w|\ge1).
+\end{equation}
+For the second bound use $(w-u)(w-\bar u)h_i(w)^2/w^2$, whose boundary
+modulus is at most one by \eqref{eq:contact}. Here and below $C$ denotes
+a finite constant independent of $i$, with its value allowed to change.
+
+The functions $f_i$ are locally bounded on $\co$, because every point
+has an interior representative with $d(w)>0$, and both maps in the
+definition of $\co$ are locally open. Pass to a locally uniformly
+converging subsequence by Montel's theorem. The limit $f$ is real on
+real points and satisfies the weight condition of \eqref{eq:rigid}.
+Since $w^{n_i}c_i(w)\to0$ in the open disk, it satisfies Julia's
+equation there in the $X$ variable. But $f(0)=0$. Proposition~\ref{prop:rigid}
+therefore gives
+\begin{equation}\label{eq:vanish}
+ f_i\longrightarrow0\qquad\text{locally uniformly on }\co .
+\end{equation}
+Thus at least one of the two arguments at $w_i$ must leave every
+compact subset of $\co$, after passing to a subsequence.
+
+\subsection{Eliminating regular arcs}
+Pass to further subsequences so that $w_i$ has a limit and $c_i,h_i$
+have locally uniform limits $c_\infty,h_\infty$ on the respective
+open sides. We explain why the first limit can be taken across every
+regular arc. Continue $X$ across a small neighborhood of an arc point.
+On its exterior side, \eqref{eq:contact} gives one of the identities
+\begin{alignat*}{2}
+ c_i&=h_i-\ee^{-X} f_i(E(X))/w^{n_i} &\quad &(Y=X),\\
+ c_i&=f_i(X)/w^{n_i}-\ee^{-X} h_i &&(Y=E\circ X).
+\end{alignat*}
+The extra term tends uniformly to zero on a smaller closed exterior
+neighborhood, by \eqref{eq:vanish} and $|w|\ge1$. Thus $c_i$ is locally
+bounded across the arc by \eqref{eq:insideout}. A diagonal extraction
+gives analytic continuation of its limit. The exterior identities yield
+\begin{equation}\label{eq:opposite}
+ \frac{c_\infty}{X'}=
+ \begin{cases}
+  \phantom{-}h_\infty/Y' &\text{through the arc containing }-1,\\
+  -h_\infty/Y' &\text{through the arc containing }1 .
+ \end{cases}
+\end{equation}
+
+The squares of the two ratios now give a single holomorphic function
+on the sphere away from $u,\bar u$, regular at infinity since $Y'$ has
+a finite nonzero limit there. By \eqref{eq:derivs} and
+\eqref{eq:insideout} the function is $O(|w-u|^{1-2\alpha})$ at $u$ and
+has the reflected bound at $\bar u$. Both singularities are removable
+as $1-2\alpha>-1$. The function is constant. If this constant were
+nonzero, each ratio would be a nonzero constant on its connected side,
+contradicting the two signs in \eqref{eq:opposite}. Hence both vanish.
+
+If $w_i$ approached a regular arc point, one normalized trace there
+would tend to zero by \eqref{eq:vanish}, and $c_i(w_i)\to0$ would give
+the same conclusion for the other. This contradicts maximality.
+Conjugation now allows us to assume $w_i\to u$.
+
+\section{Rescaling at the upper fixed point}\label{sec:zoom}
+
+Set $t_i=|W(w_i)|$, $a_i=\log t_i$. Then $t_i\to0$ and $t_i>0$,
+since the weight vanishes at the tips. Passing to a subsequence fixes
+the sign of the real number $W(w_i)$. For $v=x+\I y$ define
+\begin{align}
+ q&=a_i+v,\qquad s=t_i\ee^v,\qquad
+ N_i(v)=W(s)^{n_i},\qquad A_i(v)=\ee^{-Z(q)},\label{eq:zoom}\\
+ P_i(v)&=\sqrt{t_i}\, f_i(Z(q)),\qquad
+ Q_i(v)=\sqrt{t_i}\, f_i(Z_*(q)),\label{eq:profiles}\\
+ C_i(v)&=\frac{P_i(v)-A_i(v)P_i(v-J_0)}{N_i(v)},\qquad
+ H_i(v)=\frac{P_i(v)}{N_i(v)}.\label{eq:quotients}
+\end{align}
+These formulas are holomorphic on a neighborhood of any prescribed
+compact set for all large enough $i$, using the continuation in \eqref{eq:form}. In this
+sense $A_i\to 1/L$ locally uniformly. Periodicity gives the identities
+\begin{equation}\label{eq:twoids}
+ Q_i(v+K)=Q_i(v),\qquad
+ C_i(v)=H_i(v)-A_i(v)H_i(v-J_0).
+\end{equation}
+We use $C_i$ on the upper strip and $H_i$ on the lower strip. There
+they are precisely $\sqrt{t_i}\,c_i(W(s))$ and
+$\sqrt{t_i}\,h_i(W(s))$, respectively.
+
+\begin{lem}[Bounds in the zoom variable]\label{lem:bands}
+With a fixed constant $C$ one has
+\begin{align}
+ |P_i(v)|+|P_i(v-J_0)|+|C_i(v)|&\le C\ee^{-x/2}
+               &&(0\le y\le\pi),\label{eq:upper}\\
+ |H_i(v)|&\le C\ee^{-x/2} &&(-\pi\le y\le0).\label{eq:lower}
+\end{align}
+The bounds hold whenever $i$ is large and $t_i\ee^x$ sufficiently
+small, uniformly in the displayed bands. For one fixed
+$v_0\in\{0,\pi\I\}$,
+\begin{equation}\label{eq:peak}
+ \max\{|P_i(v_0)|,|P_i(v_0-J_0)|\}=\frac1{|w_i-\bar u|}
+ \ \longrightarrow\ \frac1{|u-\bar u|}>0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Use \eqref{eq:edge}, \eqref{eq:insideout} and
+$d(W(s))=t_i\ee^x|W(s)-\bar u|^2$. For $s$ near zero the last squared
+factor stays away from zero. In the upper strip
+$E(Z(q))=Z(q-J_0)$, which supplies the second argument of the
+residual. Taking $v_0$ according to the sign of $W(w_i)$ gives equality
+at the maximizing point.
+\end{proof}
+
+For later use, reflection in the real line gives an identity at every
+finite degree. By \eqref{eq:reflect},
+$N_i(v)\conj{N_i(\bar v)}=1$. Therefore
+\begin{equation}\label{eq:pairing}
+ \bigl(P_i(v)-A_i(v)P_i(v-J_0)\bigr)\conj{P_i(\bar v)}
+      =C_i(v)\conj{H_i(\bar v)} .
+\end{equation}
+This paired expression is $O(\ee^{-x})$ for $0\le y\le\pi$.
+A bound for the product alone would not give compactness of its
+factors. For that we distinguish the two possible scales of $n_it_i$.
+
+We will transfer compactness between $P_i$ and $Q_i$ several times.
+On every fixed compact set they are related by the changes
+$v\mapsto v+\xi(t_i\ee^v)$ and $v\mapsto v+\widetilde\xi(t_i\ee^v)$
+from \eqref{eq:flat}. Both tend locally uniformly to the identity.
+Thus a local bound for either sequence on an open set gives a local
+bound for the other, and their locally uniform limits there agree.
+
+\section{The scale of the inverse degree}\label{sec:bounded}
+
+Suppose $n_it_i$ is bounded. This includes concentration on scales
+smaller than $1/n_i$. On any compact set the factors $|N_i|$ and
+$|N_i|^{-1}$ are uniformly bounded, because $|W(0)|=1$ and
+$\log|W(t_i\ee^v)|=O(t_i)$ there. It is important that boundedness
+does not require these factors to tend to one.
+
+\subsection{An entire limiting profile}
+Equations \eqref{eq:upper} and \eqref{eq:lower} give local boundedness
+of $P_i$ on $-2\pi<y<\pi$. The strip has height $3\pi>\tau$, so the
+period $K$ of $Q_i$ transfers local boundedness to the whole plane.
+All statements here concern eventual bounds on each compact set.
+By diagonal extraction, $Q_i$ and $P_i$ converge locally uniformly
+to the same entire $K$-periodic function $Q$. By \eqref{eq:peak} it is
+nonzero. In the two closed bands
+\begin{equation}\label{eq:outerbands}
+ -2\pi\le y\le-\pi\quad\text{and}\quad 0\le y\le\pi
+\end{equation}
+one has $|Q(v)|\le C\ee^{-x/2}$. To improve the bound as $x\to-\infty$,
+consider the functions of a new complex variable $z$,
+\[
+ G_i(z)=\sqrt{t_i}\,f_i\bigl(\psi(c(0)\ee^{\lambda a_i} z)\bigr).
+\]
+They are holomorphic on the closed unit disk for large $i$ since
+$\alpha>0$. Their boundary values are $Q_i(\I\theta/\lambda)$ for
+$0\le\theta\le2\pi$, and are therefore uniformly bounded. The maximum
+principle gives $|Q_i(v)|\le C$ whenever $|\ee^{\lambda v}|\le1$.
+In particular $Q$ is uniformly bounded on the left in every bounded
+range of heights.
+
+Put
+\begin{equation}\label{eq:F}
+ F(v)=\ee^{(1-\lambda)v} Q(v).
+\end{equation}
+Then $F(v+K)=\ee^K F(v)$, and $F$ decays exponentially in both horizontal
+directions on \eqref{eq:outerbands}, uniformly in height, because
+$0<1-\alpha<1/2$. Furthermore the entire function
+\begin{equation}\label{eq:product}
+ \mathcal J(v)=\bigl(F(v)-F(v-J_0)\bigr)\conj{F(\bar v)}
+\end{equation}
+decays exponentially in both directions on $0\le y\le\pi$.
+Indeed $\exp(-(1-\lambda)J_0)=1/L$. On the right, passing to the limit
+in \eqref{eq:pairing} gives a bound $C\ee^{-x}$ before introducing
+the exponential in \eqref{eq:F}. The two exponential factors together
+have modulus $\ee^{2(1-\alpha)x}$, giving
+$|\mathcal J(v)|\le C\exp((1-2\alpha)x)$. On the left use the bound
+for $Q$ from the disk argument. This supplies control of the reflected
+product even in the band where the individual reflected factor has no
+decay estimate on the right.
+
+\subsection{A positive Fourier multiplier}
+Write $F_y(x)=F(x+\I y)$ and
+$\langle f,g\rangle=\int_{\R} f(x)\conj{g(x)}\,\dd x$.
+Integrating \eqref{eq:product} round a rectangle between heights zero
+and $\pi$ and letting its vertical sides tend to infinity gives
+\begin{equation}\label{eq:energy}
+ \langle F_0-F_{-2\pi},F_0\rangle
+       +\langle F_{-\pi}-F_\pi,F_{-\pi}\rangle=0 .
+\end{equation}
+The second term uses reflection at the top of the rectangle. All four
+functions belong to $L^1(\R)\cap L^2(\R)$.
+
+The lower band translated by $K$ overlaps the upper one since
+$0<\tau-2\pi<\pi$. Thus there is uniform two-sided exponential decay
+throughout $0\le y\le\tau-\pi$. With
+$\widehat f(k)=\int_\R f(x)\ee^{-\I kx}\,\dd x$ and
+$U(k)=\widehat F_0(k)$, horizontal contour translation gives
+$\widehat F_y(k)=\ee^{-ky}U(k)$ on this larger band. The rule
+$F(v+K)=\ee^K F(v)$ gives
+$\widehat F_{y+\tau}=\ee^{K-\I k\sigma}\widehat F_y$ for the lower
+band. For real $k$ set
+\[
+ B=\sigma+k(\tau-\pi),\qquad d_0=\sigma+k(\tau-2\pi),
+ \qquad \theta=\tau-k\sigma .
+\]
+It follows that
+\[
+ \widehat F_{-\pi}=\ee^{-B-\I\theta}U,\qquad
+ \widehat F_{-2\pi}=\ee^{-d_0-\I\theta}U,\qquad
+ \widehat F_\pi=\ee^{d_0+\I\theta}\widehat F_{-\pi}.
+\]
+Taking real parts in Plancherel's formula for \eqref{eq:energy} yields
+\begin{equation}\label{eq:density}
+ 0=\frac1{2\pi}\int_\R |U(k)|^2
+ \underbrace{\left[(1-\ee^{-d_0}\cos\theta)
+       +\ee^{-2B}(1-\ee^{d_0}\cos\theta)\right]}_{\displaystyle m(k)}
+ \,\dd k .
+\end{equation}
+
+\begin{lem}\label{lem:positive}
+For the whole parameter rectangle in \eqref{eq:bounds}, $m(k)>0$ at
+every real frequency.
+\end{lem}
+\begin{proof}
+Using $\cos\theta\le1$ gives
+\[
+ m(k)\ge(1-\ee^{-d_0})(1-\ee^{d_0-2B}),\qquad
+ d_0-2B=-\sigma-k\tau .
+\]
+For $k\ge0$ both factors are positive. For $k\le-2/5$ both are negative,
+since $0.513-(2/5)(7.94-2\pi)<0$ and $-0.513+(2/5)7.94>0$.
+In the remaining interval,
+$5\pi/2<7.94\le\theta\le7.96+(2/5)0.513<7\pi/2$.
+Then $\cos\theta<0$ and both summands of $m(k)$ are positive.
+\end{proof}
+
+Equation \eqref{eq:density} forces $U=0$ almost everywhere.
+Plancherel and continuity give $F_0=0$ everywhere. The identity
+theorem gives $Q=0$, contradicting \eqref{eq:peak}. This disposes of
+every bounded sequence of products $n_it_i$.
+
+\section{Larger distances from the tip}\label{sec:wide}
+
+It remains to consider a subsequence with $n_it_i\to\infty$. By
+\eqref{eq:mob}, locally uniformly on the indicated open bands,
+\begin{equation}\label{eq:power}
+ N_i(v)\longrightarrow0\quad(0<y<\pi),\qquad
+ 1/N_i(v)\longrightarrow0\quad(-\pi<y<0).
+\end{equation}
+For instance, on a compact subset of the first band,
+$|W(t_i\ee^v)|^2\le1-c t_i$ for some $c>0$. These estimates do not
+extend to the horizontal boundary lines, where $|N_i|=1$.
+
+\begin{lem}[A strip with a multiplier]\label{lem:twist}
+Let $d=s+\I t$, $t>0$, and let $V$ be holomorphic on a horizontal strip
+of finite height greater than $t$. Assume
+\[
+ |V(v)|\le C\ee^{-\Re v/2},\qquad V(v+d)=mV(v)
+\]
+on the strip and the overlap of its translates, respectively, with
+$m\ne0$. Set $h=1/2+\I(\log|m|+s/2)/t$. If $m\ee^{hd}\ne1$,
+then $V=0$.
+\end{lem}
+\begin{proof}
+The function $\ee^{hv}V(v)$ is bounded on the strip and its multiplier
+$m\ee^{hd}$ has modulus one. Translating by integral multiples of $d$
+extends it to a bounded entire function. Consistency follows by applying
+the overlap identity at each intermediate height. Liouville's theorem
+and the nontrivial multiplier force the constant to vanish.
+\end{proof}
+
+\subsection{The interior limit}
+The two bands \eqref{eq:outerbands} give local bounds on $P_i$, hence
+on $Q_i$, in their interiors. Translating the lower one by $K$ gives
+local bounds throughout
+\[
+ \mathcal S=\{0<y<\tau-\pi\}.
+\]
+The strict overlap is essential here (Figure~\ref{fig:bands}). Extract
+a common limit $Q$ of $P_i,Q_i$ on $\mathcal S$. On the translated
+part use $Q_i(v)=Q_i(v-K)$ and pass to the limit in the bounds on
+$P_i(v-K)$. Thus $|Q(v)|\le C\ee^{-x/2}$ on $\mathcal S$, with at
+most a constant factor $\ee^{\sigma/2}$ lost in the translation.
+
+\begin{figure}[tb]
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(430,108)
+ \put(0,0){\includegraphics{tip-bands.pdf}}
+ \place{23}{9}{$-2\pi$}
+ \place{129}{9}{$-\pi$}
+ \place{235}{9}{$0$}
+ \place{291}{9}{$\tau-2\pi$}
+ \place{341}{9}{$\pi$}
+ \place{397}{9}{$\tau-\pi$}
+ \place{426}{21}{$y$}
+ \place{76}{43}{\rustcol{lower band}}
+ \place{182}{43}{$H_i$ bounded locally}
+ \place{288}{43}{\seacol{upper band}}
+ \place{344}{78}{\rustcol{translated band}}
+ \place{170}{82}{\rustcol{translation by $K$}}
+\end{picture}
+\caption{Heights in the $v$-plane. The two intervals on the right
+overlap because $\tau<3\pi$. The period of $Q_i$ supplies bounds in a
+neighborhood of height $\pi$ without a bound for $P_i$ throughout the
+middle band $-\pi<y<0$.}\label{fig:bands}
+\end{figure}
+
+For $0<y<\pi$, \eqref{eq:upper} and \eqref{eq:power} give
+$P_i(v)-A_i(v)P_i(v-J_0)\to0$. The limit of the shifted term
+$P_i(v-J_0)$ is $Q(v+D)$ by the period of $Q_i$ and the near-identity
+change of variable. Consequently
+\[
+ Q(v+D)=LQ(v)\qquad(0<y<\pi).
+\]
+This is the full overlap for $D$ on $\mathcal S$. The argument of the
+unit multiplier in Lemma~\ref{lem:twist} with $(d,m)=(D,L)$ is, modulo
+$2\pi$,
+\[
+ b+\frac{\tau-2\pi}{2}
+    +\frac{\sigma(a+\sigma/2)}{\tau-2\pi}.
+\]
+It lies between two and three by \eqref{eq:bounds}, so $Q=0$.
+
+\subsection{The boundary lines}
+Choose $0<\epsilon<\min\{\tau-2\pi,\pi\}/2$. The conclusion just
+obtained gives
+\begin{align}
+ P_i(v-J_0)&\longrightarrow0 && (|y|<\epsilon),\label{eq:collara}\\
+ P_i(v)&\longrightarrow0 && (|y-\pi|<\epsilon)\label{eq:collarb}
+\end{align}
+locally uniformly. For the first limit use $v-J_0+K=v+D\in\mathcal S$.
+For the second use $v\in\mathcal S$ directly.
+
+The families $C_i$ are now locally bounded throughout
+$-\epsilon<y<\pi+\epsilon$. On $0\le y\le\pi$ this is
+\eqref{eq:upper}. Just below zero, use
+\[
+ C_i(v)=H_i(v)-A_i(v)P_i(v-J_0)/N_i(v)
+\]
+with \eqref{eq:lower}, \eqref{eq:collara} and $|N_i|\ge1$. Just above
+$\pi$ use
+$C_i(v)=P_i(v)/N_i(v)-A_i(v)H_i(v-J_0)$ and
+\eqref{eq:collarb}, again with $|N_i|\ge1$.
+Extract limits $C_*$ there and $H_*$ on $-\pi<y<0$. They satisfy
+\[
+ C_*(v)=H_*(v)\quad(-\epsilon<y<0),\qquad
+ C_*(v)=-L^{-1} H_*(v-J_0)\quad(\pi<y<\pi+\epsilon).
+\]
+The first identity glues the two functions to one holomorphic function
+$V$ on $-\pi<y<\pi+\epsilon$. The second gives $V(v+J_0)=-L^{-1}V(v)$
+on the overlap. The bound $|V(v)|\le C\ee^{-x/2}$ follows on the
+central bands by \eqref{eq:upper}--\eqref{eq:lower} and on the top
+collar by translation. For $(d,m)=(J_0,-1/L)$ the unit multiplier
+in Lemma~\ref{lem:twist} is $\ee^{-\I b}\ne1$. Hence $V=0$.
+
+In particular $C_i(v_0)\to0$ at both possible peak heights. Since
+$|N_i(v_0)|=1$ and $A_i(v_0)\to1/L$, either of
+\eqref{eq:collara}--\eqref{eq:collarb} now gives the vanishing of
+\emph{both} entries in \eqref{eq:peak}. This is the final contradiction.
+Every sequence of positive $n_it_i$ has a bounded subsequence or a
+subsequence tending to infinity, so Theorem~\ref{thm:edge} follows.
+\hfill$\square$
+
+\section{Convergence and its domain}\label{sec:scope}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:interval}]
+Existence and uniqueness were proved in Lemma~\ref{lem:matrix}.
+Theorem~\ref{thm:edge} now makes $(p_n)$ locally bounded on $\co$.
+As in \refsec{sec:edge}, every locally uniform subsequential limit on
+$\co$ satisfies \eqref{eq:rigid}. It is real at real points and has
+value one at zero. Proposition~\ref{prop:rigid} identifies its germ at
+zero with $P$.
+
+Let $U$ be the connected component of $\co\cap D_R$ containing zero.
+It contains $[0,1]$ by Proposition~\ref{prop:geo}. By the identity
+theorem every such limit agrees with $P$ on $U$. Montel's theorem
+applied to every subsequence gives \eqref{eq:main}. Compactness gives
+the real interval statement. Cauchy's formula on a small circle about
+zero gives the coefficient statement, with the index held fixed.
+\end{proof}
+
+\subsection{Why the whole disk is different}
+The neighborhood in Theorem~\ref{thm:interval} cannot be replaced by
+the entire disk of the fixed points. We give a proof using the weighted
+estimate just established. There is also a separate formal proof of
+the obstruction that does not depend on interval convergence.
+
+\begin{thm}[Growth and angular divergence]\label{thm:growth}
+There exists $s>1$ such that, for all sufficiently large $n$,
+\begin{equation}\label{eq:crit}
+ M_n(R)>s^n,\qquad M_n(r)=\max_{|z|=r}|p_n(z)|.
+\end{equation}
+Fix $R/s<r\le R$, $1<b_*<q:=sr/R$, and let
+$t=(1+b_*/q)/2$. For every strictly increasing sequence $(n_j)$ the
+set of angles for which $|p_{n_j}(r\ee^{\I\theta})|\ge b_*^{n_j}$
+infinitely often has normalized angular measure at least
+$(1-t)/(2(1+t))$. In particular no subsequence converges pointwise
+everywhere on $D_R$.
+\end{thm}
+
+\begin{proof}
+Call a subsequence \emph{subexponentially bounded} on a set if for
+each $\varepsilon>0$ the supremum is $O_\varepsilon(\ee^{\varepsilon n})$
+there, with $n$ ranging over its degrees. If \eqref{eq:crit} fails for
+every $s>1$, diagonal selection and the maximum principle give such a
+subsequence on $\overline{D_R}$. We work along it.
+
+\smallskip
+\noindent\textit{A neighborhood of $L$.}
+In the coordinate $\Phi(z)=\psi(c(0)z)$ consider the circles
+$\Phi(r_0\ee^{\I\theta})$ for small $r_0>0$. We claim one such curve
+has its entire portion with $|\Phi|\ge R$ in $\co$. Indeed,
+$Z_*(v)\in\co$ sufficiently far to the left for heights in any compact
+subinterval of $(0,\tau-\pi)$. For heights in $(0,\pi)$ use the change
+of variable after \eqref{eq:flat}. For heights in
+$(\tau-2\pi,\tau-\pi)$ use $Z_*(v)=E(Z_*(v-K+J_0))$.
+These intervals overlap.
+
+To see how the curve is placed, put $\gamma=1/\lambda=K/J_0$ and
+choose $\theta_0$ so that $\Phi'(0)\ee^{\I\theta_0}$ points along $L$.
+By the first-order expansion of $\Phi$, the exterior portion lies,
+modulo $2\pi$, in $|\theta-\theta_0|\le\pi/2+\epsilon$ for any fixed
+small $\epsilon>0$ and all sufficiently small $r_0$.
+Its lifts are
+\[
+ v=\gamma(\log r_0+\I\theta)-jK,\qquad j\in\mathbb Z.
+\]
+The interval of heights has length $(\pi+2\epsilon)\Re\gamma<\tau-\pi$
+for small $\epsilon$, since $\pi\Re\gamma=\tau/2$ and $\tau>2\pi$.
+As $\Im\gamma=-\sigma/(2\pi)<0$, for each large positive $j$ choose
+$r_0$ so that the central height is $(\tau-\pi)/2$. Then
+$r_0\to0$ and $\Re v\to-\infty$ uniformly on this angular interval.
+This proves the claim. The exterior portion is compact in $\co$, where
+Theorem~\ref{thm:edge} gives a uniform bound. The rest of the curve is
+in $\overline{D_R}$. The maximum principle now supplies a
+subexponential bound on a fixed neighborhood of $L$.
+
+\smallskip
+\noindent\textit{The local equation at the fixed point.}
+We use the following elementary consequence of the three-circles
+theorem. On a connected domain, holomorphic functions locally
+subexponentially bounded and $O(\ee^{-cn})$, $c>0$, on one open ball
+are exponentially small on each compact subset, with the exponent
+allowed to decrease. Indeed, on concentric disks the logarithmic
+convexity estimate interpolates a strictly negative exponential rate
+with an arbitrarily small positive one. A finite chain of overlapping
+disks propagates a negative rate along any compact path.
+
+Apply this observation to $r_n$ on the component containing zero of
+$\{z:z,Ez\in G\}$, where $G$ is $D_R$ enlarged by the neighborhood
+of $L$ just obtained. This component contains $[0,L]$, the straight
+segment in $\C$, since $|E(tL)|=\ee^{ta}<R$ for $0\le t<1$.
+The order $n$ at zero gives exponential smallness on a smaller disk by
+Schwarz's lemma. Thus $r_n$ is exponentially small near $L$.
+Let $\phi=\chi^{-1}$ locally at zero and
+$g_n(\zeta)=p_n(\phi(\zeta))/\phi'(\zeta)$. On a fixed small disk,
+\[
+ g_n(L\zeta)-L g_n(\zeta)
+   =\frac{E(\phi(\zeta))}{\phi'(L\zeta)}r_n(\phi(\zeta))
+   =O(\ee^{-cn}).
+\]
+The Taylor multipliers $L^j-L$ are bounded away from zero except at
+$j=1$, since $|L|>1$. Cauchy's estimates and summation on a smaller
+disk show that, for $b_n=g_n'(0)$,
+\begin{equation}\label{eq:localfield}
+ p_n(z)-b_n G_L(z)=O(\ee^{-cn})\quad\text{near }L,\qquad
+ G_L=\chi/\chi'.
+\end{equation}
+The scalars $b_n$ are subexponentially bounded by Cauchy's formula.
+The same three-circles argument on $D_R^+$ propagates
+\eqref{eq:localfield} to all its compact subsets.
+
+\smallskip
+\noindent\textit{Obstruction at zero.}
+By Theorem~\ref{thm:interval}, evaluation at one point just above zero
+gives $b_n\to b_0\ne0$, since $P(0)=1$ and $G_L$ has no zero in
+$D_R^+$. It follows that $P/b_0$ extends $G_L$ across zero.
+Write this extension as $g$. In the far left part of $\HH$ one then has
+\[
+ G_L(z)=\ee^{-z}g(Ez).
+\]
+This follows first for $0<\Im z<\pi$ by the Koenigs equation and then
+by the identity theorem on the left half of $\HH$ where $|Ez|$ is
+small enough. Hence $G_L(z+J_0)=G_L(z)$ there and therefore on all
+of $\HH$. This is impossible, since the univalence of $\chi$ gives
+$G_L$ exactly one zero in $\HH$, at $L$. This proves \eqref{eq:crit}.
+
+\smallskip
+\noindent\textit{Fixed angles.}
+The degree bound and the exterior maximum principle give
+$M_n(r)\ge(r/R)^n M_n(R)>q^n$. For normalized angular measure $\mu$
+let $E_n=\{\theta:|p_n(r\ee^{\I\theta})|\ge b_*^n\}$.
+The subharmonic function
+$u_n(z)=(|p_n(rz)|/M_n(r))^{1/n}$ has boundary values at most one,
+and at most $b_*/q$ off $E_n$. The same degree bound gives
+$\max_{|z|=t}u_n(z)\ge t$. Poisson majorization at a maximizing point,
+using the maximum $(1+t)/(1-t)$ of the Poisson kernel, yields
+\[
+ t\le\frac{b_*}{q}+
+ \left(1-\frac{b_*}{q}\right)\frac{1+t}{1-t}\mu(E_n).
+\]
+Thus $\mu(E_n)\ge(1-t)/(2(1+t))$. Every tail union along any subsequence
+has at least this measure, so the same holds for its limsup set by
+continuity of finite measure from above.
+\end{proof}
+
+In particular a condition $M_n(R)=o(n^\rho)$ for a fixed real $\rho$
+cannot establish convergence for these systems. The same obstruction
+excludes uniform bounds $|[z^j]p_n|\le C(j+1)^mR^{-j}$ for any fixed
+$m\ge0$, by summing on the circle. Convergence of each fixed coefficient
+does not imply control of coefficients whose indices increase with $n$.
+
+\appendix
+\section{Construction of the charts}\label{app:construction}
+
+We prove Proposition~\ref{prop:geo}. The main point is to arrange
+\emph{strict} returns into the upper half of the disk, with the correct
+logarithm of the displacement from $L$. We use a uniformization of a
+glued strip. In this appendix $F$ denotes the straightening map and
+is unrelated to the profile in \eqref{eq:F}.
+
+\subsection{The seam and its derivative}
+Let $h=2\pi-b$, $p=\pi-b$ and let $S$ be the closed half-strip
+$x\le0$, $0\le y\le h$, with $z=x+\I y$. Define
+\begin{equation}\label{eq:base}
+ s(z)=\ee^{z-\I p},\qquad
+ M(z)=\frac{L-\bar L s(z)}{1-s(z)},\qquad
+ T(x)=\log\frac{\sin(b\ee^x/(1+\ee^x))}{\sin(b/(1+\ee^x))}.
+\end{equation}
+The map $M$ takes $x<0$ into $\HH$. With $J_0=2\pi\I$, direct
+substitution gives
+\begin{equation}\label{eq:baseedge}
+ E(M(x+\I h))=M(T(x)),\qquad
+ M(x+\I h)=a+\I b\frac{1-\ee^x}{1+\ee^x}.
+\end{equation}
+In fact $(M-L)/(M-\bar L)=s$, and substituting the exponential of
+the second expression in this fraction gives $\ee^{T(x)-\I p}$.
+The pole and zero of $M$ on the right edge are at $\I p$ and
+$\I(\pi+b)$. For $x<0$, useful tests are
+\begin{align}
+ \Re M(z)-a&=\frac{-2b\ee^x\sin(y-p)}{|1-s(z)|^2},&
+ \Im M(z)&=\frac{b(1-\ee^{2x})}{|1-s(z)|^2},\label{eq:baseparts}\\
+ |M(z)|^2-R^2&=\frac{4bR\ee^x\sin y}{|1-s(z)|^2}.&&\label{eq:basenorm}
+\end{align}
+Thus $M$ maps $x<0$, $\pi<y<h$ bijectively onto
+$\{w\in D_R^+:\Re w<a\}$. This follows also by choosing the argument
+of $(w-L)/(w-\bar L)$ in $(b,\pi)$.
+
+\begin{lem}\label{lem:curvature}
+Put $\ell_0=\pi/h$. For $x<0$ one has $x\le T(x)\le x+a$,
+$0.72\le T'(x)\le1$ and
+\begin{equation}\label{eq:curvature}
+ -\frac{\ell_0}{4}
+  \left(\ee^{\ell_0 x}+T'(x)\ee^{\ell_0 T(x)}\right)
+       <(\log T')'(x)<0.
+\end{equation}
+\end{lem}
+\begin{proof}
+Write $r=\ee^x$, $p_1=br/(1+r)$ and $p_2=b/(1+r)$. Then
+\[
+ T'=\frac{\sin b}{b}\frac{p_1}{\sin p_1}\frac{p_2}{\sin p_2}
+   =\frac{p_2}{b}p_1\cot p_1+\frac{p_1}{b}p_2\cot p_2.
+\]
+These formulas give the two bounds on $T'$. Use $T(0)=0$ and
+$T(x)-x\to\log(b/\sin b)=a$ at $-\infty$ for the position bounds.
+For $D_1(t)=1/t-\cot t$ one has $0<D_1'(t)\le1/2$ on
+$0<t\le1.34$. Indeed, with $v=t^2\le9/5$, Taylor's inequality gives
+$\sin t/t\ge 1-v/6+v^2/126$. The latter polynomial is at least
+$0.72$ and its square times $1+v/2$ is at least one, as is seen by
+expanding the difference from one after division by $v$ in powers
+of $9/5-v$. Hence
+\[
+ 0<-(\log T')'=\frac{br}{(1+r)^2}(D_1(p_2)-D_1(p_1))
+ \le\frac{b^2}{2}\frac{r(1-r)}{(1+r)^3}.
+\]
+Since $0.63<\ell_0<0.64$, the last fraction is at most
+$0.3r^{\ell_0}$. To check this use concavity at $r=1/10$ to give
+$r^{0.36}\le0.437(0.64+3.6r)$, then expand
+$0.3(1+r)^3-0.437(0.64+3.6r)(1-r)$, whose quadratic part is positive
+and whose cubic coefficient is positive. Finally
+$0.3 b^2/2<0.63(1+0.72)/4$, proving \eqref{eq:curvature}.
+\end{proof}
+
+\subsection{The straightening map}
+Identify $x+\I h$ with $T(x)$. This gives a cylinder with analytic
+boundary. Indeed $T$ is real analytic and strictly increasing, and
+extends conformally across each seam point. Its oddness near zero
+ensures the two vertical boundary segments fit analytically at the
+identified corners. A topological cylinder coordinate is given by
+the two components $(1-y/h)x+(y/h)T(x)$ and $\exp(2\pi\I y/h)$.
+
+The left end is a puncture. For $x$ sufficiently negative take an
+analytic logarithm $B(z)=\log\chi(M(z))$ with
+$B(z)=z+C+O(\ee^x)$ and $B'(z)=1+O(\ee^x)$ uniformly in $y$.
+Equation \eqref{eq:baseedge} and the Koenigs equation give
+\[
+ B(x+\I h)-B(T(x))=J_0-L
+\]
+by the limit at the left end. Thus $\exp(\gamma B)$, where
+$\gamma=J_0/(J_0-L)$, supplies a punctured disk coordinate.
+In detail, each sufficiently negative level of $\Re(\gamma B)$ is a
+graph $x=x(y)$ because $\Re(\gamma B')>0$. The imaginary part
+increases strictly on the graph and its total change is $2\pi$ by
+the seam identity.
+
+Filling in this puncture gives a compact bordered disk. Doubling along
+the analytic boundary gives a compact surface of genus zero, hence a
+Riemann sphere by Riemann--Roch \cite{Forster} applied to a single
+point. The reflection is an antiholomorphic involution fixing a circle
+(conjugate three fixed points to $0,1,\infty$). We obtain a conformal
+disk map taking the filled point to zero. Lifting its logarithm to the
+strip gives $F$, normalized by $F(0)=0$, with
+\begin{equation}\label{eq:straight}
+ \Re F(\I y)=0,\qquad F(z+\I h)=F(T(z))+J_0
+ \quad\text{as germs along }x\le0 .
+\end{equation}
+The increment is $J_0$ by the simple zero at the filled point.
+The map is regular up to the boundary, and $F'\to\gamma$ uniformly at
+the left end. The restriction of $\ee^F$ to $x<0$, $0\le y<h$ is a
+bijection onto the punctured disk.
+
+\begin{lem}\label{lem:tilt}
+On $S$ one has
+\[
+ \Re F'>0,\qquad -0.26\Re F'\le\Im F'\le0 .
+\]
+\end{lem}
+\begin{proof}
+Choose the harmonic angle $\theta=\arg F'$ zero on $x=0$, where the
+derivative is positive by orientation. It is bounded by the uniform
+nonzero limit of $F'$ at the end. Differentiating \eqref{eq:straight}
+gives equal angle values at paired points, by continuity from zero,
+and
+\[
+ \theta_y(x+\I h)-T'(x)\theta_y(T(x))=(\log T')'(x).
+\]
+The harmonic barrier $B_0=(-1+\ee^{\ell_0 x}\sin(\ell_0 y))/4$ also
+has equal values on the seam. Its derivative difference is the left
+hand side of \eqref{eq:curvature}. At a maximum on the seam the
+difference of the indicated derivatives must be nonnegative, and at
+a minimum nonpositive. The same difference for $\Re F$ is zero.
+For $\epsilon>0$, $\theta+\epsilon\Re F$ tends to $-\infty$ on the
+left, so a positive maximum would have to occur on the seam,
+contradicting \eqref{eq:curvature}. Similarly
+$\theta-B_0-\epsilon\Re F$ cannot have a negative minimum. Let
+$\epsilon\downarrow0$ to obtain $-1/4\le B_0\le\theta\le0$ and use
+$\tan(1/4)<0.26$.
+\end{proof}
+
+\subsection{Height estimates}
+Write $F=U+\I V$ and $g_0(y)=V(\I y)$ throughout the rest of the
+appendix. Define
+\begin{equation}\label{eq:mid}
+ m=\tfrac12(g_0(p)+g_0(\pi+b)),\qquad
+ \delta=\tfrac12(g_0(\pi+b)-g_0(p)).
+\end{equation}
+Thus $0<\delta<\pi$. We give the numerical margins used to locate
+returns, to avoid relying on a drawing of the spiral.
+
+The height $V$ increases with $y$ and is nonincreasing with $x$.
+Also $g_0$ is concave. Indeed, $\Im F'\le0$ vanishes on the right
+edge, so there $\partial_y\Re F'=-\partial_x\Im F'\le0$.
+Now $g_0(0)=0$, $g_0(h)=2\pi$ and
+$g_0'(h)/g_0'(0)=T'(0)=(b/2)\cot(b/2)>0.84$.
+In particular $g_0'\le1.52$. If $g_0(y_*)=m$ and
+$g_0(y_-)=m-\pi$, then
+\begin{equation}\label{eq:midbounds}
+ p+1.12<y_*\le\pi,\qquad 0<y_-<0.71,\qquad m-\pi>0.84.
+\end{equation}
+For the first bounds use concavity at $\pi$ and
+$y_*-p\ge0.84b$. Concavity also gives $m\ge2\pi^2/h$, proving the
+last bound. For $y_-$ use
+$2g_0(0.71)\ge (1.42/p)g_0(p)$ and
+$g_0(h)-g_0(\pi+b)\ge0.84(\pi-2b)g_0(p)/p$.
+The two coefficients add to more than one.
+
+To bound horizontal motion, let $\bar U(x)$ be the average of $U(x+\I y)$
+over $0\le y\le h$. Then
+$\bar U'(x)=(V(x+\I h)-V(x))/h\le2\pi/h<1.28$ by the seam and $T(x)\ge x$.
+Since $U$ increases in $x$ and is nondecreasing in $y$,
+$\bar U(x-a)\le U(x)\le U(x+\I y)\le U(T(x))$.
+Consequently, for $x\le x'\le0$ and any two heights,
+\begin{align}
+ U(x'+\I y')-U(x+\I y)
+   &\le1.28(\min\{0,x'+0.32\}-x+0.32),\label{eq:Uinc}\\
+ V(x+\I y)&\le g_0(y)+0.26\cdot1.28(0.32-x).\label{eq:Vinc}
+\end{align}
+The second inequality follows by integrating the tilt bound at height
+$y$. The same bound along a slanted segment gives
+$V(x+\I y)\le g_0(y-0.26x)$ if $y-0.26x\le h$.
+In particular $V\ge m+\pi$ implies $x<-2.2$. If $V\ge m$ and
+$x\ge-2.2$ then $y>p+0.548$.
+
+\begin{lem}[Comparison of heights]\label{lem:gaps}
+Let $z_j=x_j+\I y_j\in S$, $x_1\le-2$, $0\le x_2-x_1\le1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $1\le y_2-y_1\le1.6$, then
+$0<V(z_2)-V(z_1)<\pi$.
+\item If $3.45\le y_1-y_2\le3.8$, then
+$\pi<V(z_1)-V(z_2)<2\pi$.
+\end{enumerate}
+More generally the upper bound $V(z_1)-V(z_2)<2\pi$ holds if
+$0\le x_2-x_1\le1$ and $0\le y_1-y_2\le4.25$.
+\end{lem}
+\begin{proof}
+At a fixed $x\le-2$, average a vertical height increment of length
+$l$ over $[x-2,x+2]$. By $V_y=U_x$ and \eqref{eq:Uinc} the average
+is at most $1.28\cdot1.16l$. The same bound holds for a union of
+vertical intervals of total length $l$. For one interval the difference
+of its increment at $x$ from its average is bounded by
+$0.26\cdot1.28(1+0.64)<0.546$. Indeed the two endpoint changes have
+the same sign, and for horizontal displacement $s$ each is bounded by
+$0.26\cdot1.28(|s|+0.64)$.
+Thus an increment of length at most $1.6$ is less than $\pi$.
+For a length at least $3.45$ subtract the average of the complementary
+intervals from the full height. The latter is at least
+$2\pi-0.26\cdot1.28(0.32+0.64)>2\pi-0.32$ by the seam. Hence the
+increment is at least
+$2\pi-0.32-1.28\cdot1.16(h-3.45)-0.546>\pi$.
+Monotonicity in $x$ gives the same one-sided estimates in (i) and (ii).
+The lower bound in (i) follows by integration along the segment since
+$y_2-y_1>0.26(x_2-x_1)$.
+
+For the last assertion go from $z_1$ to the top edge, cross the seam,
+and proceed from the bottom edge to $z_2$. If $T(x_1)\ge x_2$, take
+the first segment vertical and use monotonicity. Otherwise the crossing
+abscissa can be chosen in $[x_1,T^{-1}(x_2)]$ so that both segments
+are nondecreasing in height under $V$, with at least one strict
+increase. Indeed the available vertical lengths $h-y_1,y_2$ sum to
+more than $0.26(x_2-x_1)$. Split the horizontal displacement in
+proportion to these lengths. If the proposed top abscissa exceeds
+$T^{-1}(x_2)$ use the latter, and otherwise $T(x)\ge x$ can only
+shorten the second horizontal displacement. The seam subtracts
+exactly $2\pi$, proving the assertion.
+\end{proof}
+
+\subsection{Estimates for individual exponential steps}
+We use the same formula for $M$ outside $S$. For $x\le-1.63$ there
+is a lift $z^+=z+L+\Delta(z)$ with $M(z^+)=E(M(z))$ and
+\begin{equation}\label{eq:small}
+ |\Delta(z)|<
+ \begin{cases}
+ 0.2& x\le-1.63,\\
+ 0.1& x\le-2.2,\\
+ 0.01& x\le-6.2 .
+ \end{cases}
+\end{equation}
+To verify this let $s=s(z)$, $d_1=2\I b s/(1-s)$ and
+$C_L(w)=(w-L)/(w-\bar L)$. The cancellation in the inverse ratio is
+\[
+ \frac{Ls}{C_L(E(M(z)))}=Ls+(1-s)\frac{d_1}{\ee^{d_1}-1}
+ =1+(a-1)s+(1-s)\left(\frac{d_1}{2}\coth\frac{d_1}{2}-1\right).
+\]
+Here $|s|<0.197$ and $|d_1|<0.66$. For $|t|\le0.33$, the power series
+give $|t\cosh t-\sinh t|\le0.338|t|^3$ and
+$|\sinh t|\ge0.981|t|$. Thus the distance of the ratio from one is
+at most
+\[
+ 0.683|s|+0.09(2b)^2|s|^2/(1-|s|).
+\]
+Take the negative principal logarithm of the ratio and use
+$|\operatorname{Log}(1+w)|\le-\log(1-|w|)$ with
+$|s|<0.197,0.111,0.0021$ respectively. This proves \eqref{eq:small}.
+For $x\le-2.2$ the inverse step $M(z^-)=\operatorname{Log}M(z)$
+has $|z^--(z-L)|<0.1$, improved to $0.01$ for $x\le-6.2$.
+Apply Rouch\'e's theorem to $\zeta+L+\Delta(\zeta)-z$ on the
+corresponding circle about $z-L$. The logarithm is principal because
+$M(\zeta)$ is close to $L$ there.
+
+\subsection{Lifting to the cut band}
+For $\Re q\le0$ and $-\pi\le\Im q\le\pi$, choose the unique
+$z\in S$ with $0\le\Im z<h$ and integer $k$ such that
+\begin{equation}\label{eq:turn}
+ F(z)=q+\I m+kJ_0 .
+\end{equation}
+The bijection for $\ee^F$, including its boundary correspondence,
+gives uniqueness. Since $V\ge0$ and $m<2\pi$, $k\ge-1$. Define
+\begin{equation}\label{eq:lift}
+ Z(q)=
+ \begin{cases}
+ \operatorname{Log}M(z),& k=-1,\\
+ E^{\circ k}(M(z)), & k\ge0 .
+ \end{cases}
+\end{equation}
+When $k=-1$ one has $V(z)\le m-\pi$, whence $y<0.71$ by
+\eqref{eq:midbounds} and monotonicity. On that part of the vertical
+edge $M$ is positive, so the logarithm is regular. For $k\ge1$ one has
+$V(z)\ge m+\pi$ and $x<-2.2$. Thus the only possible pole comes from
+$k=0$, and is the simple pole at $q=-\I\delta$. Similarly $Z(\I\delta)=0$.
+
+Crossing the seam from $T(x)$ to $x+\I h$ increases $k$ by one and
+leaves \eqref{eq:lift} unchanged as a germ by \eqref{eq:baseedge}.
+For the step from $-1$ to zero use $0\le\Im M(x+\I h)<\pi$.
+All derivatives in the construction are nonzero away from the pole.
+On $\Re q=0$ the values are real, and
+$Z(x-\pi\I)=E(Z(x+\pi\I))$ by \eqref{eq:turn}.
+
+For $\Re q<0$ and $0\le\Im q\le\pi$, we have
+\begin{equation}\label{eq:heightimage}
+ 0<\Im Z(q)<\pi,\qquad Z(q)\ne L.
+\end{equation}
+For $k=-1$ this follows from the principal logarithm on $\HH$ and
+$M(z)\ne L$. For $k=0$, either $x<-2.2$, when $M(z)$ is close to
+$L$, or $y>p+0.548$. In the latter case \eqref{eq:baseparts} gives
+$\Im M\le b/\sin(0.548)<\pi$ by maximizing in $\ee^x$.
+For $k\ge1$, \eqref{eq:Vinc} gives
+$0.26\cdot1.28(0.32-x)\ge m+2\pi(k-1)$, so $x+k<-2.2$.
+Apply \eqref{eq:small} $k$ times. Each step increases the real part
+by less than one, and the last representative is still to the left of
+$-2.2$. Its $M$ value is in $\HH$, has imaginary part less than $\pi$
+and differs from $L$. This proves \eqref{eq:heightimage}.
+
+The exact form at the end can also be seen from the disk map in
+\eqref{eq:straight}. Near the filled point, $\ee^F$ is a conformal
+function of $\ee^{\gamma B}$ with a simple zero. Inverting and taking
+logarithms gives
+\[
+ \chi(M(z))=\ee^{\lambda F(z)}c_1(\ee^{F(z)})
+\]
+with an analytic unit $c_1$ at zero. As $\Re q\to-\infty$, $x\to-\infty$
+uniformly and $k$ is eventually nonnegative. In the linearizing
+coordinate the final argument after $k$ exponential steps is
+\[
+ L^k\chi(M(z))=\ee^{\lambda q}\ee^{\I m\lambda}c_1(\ee^{q+\I m}),
+\]
+using $L\exp(\lambda J_0)=1$. Its modulus tends uniformly to zero,
+and the intermediate moduli are no larger since $|L|>1$. Thus the
+whole iteration takes place in the local chart. This proves
+\eqref{eq:form} with $\psi=\chi^{-1}$ near zero.
+
+Define $X,Y$ on the upper half-plane by $Z(\log W(w))$ as in
+Proposition~\ref{prop:geo}(e), and reflect across the real line.
+The upper argument uses $[0,\pi]$ and the lower one $[-\pi,0]$.
+The log coordinates of $0,\infty$ are $\I\delta,-\I\delta$,
+respectively. Therefore $X(0)=0$ and $Y$ has a simple pole at infinity.
+The values on the real diameter increase by regularity and
+\eqref{eq:heightimage}. Their endpoints are
+\[
+ X(-1)=M(\I y_*)\le M(\I\pi)=-R,\qquad
+ X(1)=\operatorname{Log}M(\I y_-)\ge a .
+\]
+The strict upper bound $X(1)<R$ follows from the next lemma.
+The identities of germs in \eqref{eq:contact} already follow from the
+common line and the top-to-bottom identity for $Z$.
+
+\subsection{Two elementary disk tests}
+\begin{lem}\label{lem:disktests}
+Let $x<0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $0\le y\le0.71$, then
+$\operatorname{Log} M(z)$ is in $C\cap\HH$ and
+$\operatorname{Log}^{\circ2} M(z)$ is in
+$\{w\in D_R^+:\Re w<a\}$.
+\item If $p+0.548<y\le\pi$, then $E(M(z))$ is in
+$\{w\in D_R^+:\Re w<a\}$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For (i) write $r=\ee^x$ and
+$\operatorname{Log}M(z)=a+d+\I(b-e)$. By \eqref{eq:basenorm}, $d\ge0$.
+Using $M/L=(1+r\ee^{\I(y-b)})/(1+r\ee^{\I(y+b)})$ gives
+\[
+ \frac{\dd}{\dd r}\operatorname{Log}M(z)=
+ \frac{-2\I\sin b}{(1+r^2)\cos y+2r\cos b-\I(1-r^2)\sin y}.
+\]
+Thus $e$ increases from zero, $0\le d\le e\tan y<0.87e$, and, by
+evaluation at $r=1$,
+\[
+ d\le\log\left(a+b\cot\frac{p-0.71}{2}\right)-a<0.62 .
+\]
+Since $0<e\le b$ for $0<r\le1$,
+$d(2a+d)<e(2b-e)$. This gives $|\operatorname{Log} M|<R$,
+also at $r=1$ as required for $X(1)$.
+
+For $w\in C\cap\HH$ we have $|\operatorname{Log}w|<R$.
+In polar coordinates $\theta=\arg w$ ranges over $[0,b)$ and
+$a/\cos\theta\le |w|<R$. At fixed $\theta$ maximize
+$(\log|w|)^2+\theta^2$ at the two endpoints of the radial interval.
+At the lower endpoint the derivative with respect to $\theta$ is
+$2\tan\theta\,(\theta\cot\theta+\log(a/\cos\theta))$. The bracket
+is increasing, with derivative $(\tan\theta-\theta)/\sin^2\theta$.
+The endpoint values at $0,b$ are $(\log a)^2<R^2$ and $R^2$.
+This proves the strict bound, and $\Re\operatorname{Log}w<a$ follows
+from $|w|<R$.
+
+For (ii) write $M(z)=X_0+\I Y_0$. Equations
+\eqref{eq:baseparts}--\eqref{eq:basenorm} give $X_0<a$,
+$0<Y_0<\pi$ and $|M(z)|\ge R$. Hence $E(M(z))\in D_R^+$.
+If $Y_0\ge b$, then $\ee^{X_0}\cos Y_0<a$. Otherwise
+$X_0\le-\sqrt{R^2-Y_0^2}$. On $0\le t<b$ the function
+$\exp(-\sqrt{R^2-t^2})\cos t$ is nonincreasing, since
+$t/\sin t\le b/\sin b=R$. Its value at zero is $\ee^{-R}<a$.
+\end{proof}
+
+\subsection{Strict returns}
+Fix an edge point $q$ with $\Re q<0$ and take $z=x+\I y,k$ from
+\eqref{eq:turn}. To exhibit an interior point it suffices to find
+$v\in S$ with $\Re v<0$, $\Im v<h$ and an integer $j$ for which
+\begin{equation}\label{eq:window}
+  m+2\pi j<V(v)<m+\pi+2\pi j.
+\end{equation}
+Indeed $q'=F(v)-\I m-jJ_0$ then has $\Re q'<0$ and
+$0<\Im q'<\pi$. It corresponds to a point of $\U\cap\HH$.
+For the bottom of the upper band we require $Z(q')=E(Z(q))$,
+and for the top we require $E(Z(q'))=Z(q)$.
+
+\smallskip
+\noindent\textit{The line $\Im q=0$.}
+Here $V(z)=m+2\pi k$ and $k\ge0$.
+If $x>-2.2$, then $k=0$ by \eqref{eq:Vinc}, and
+$p+0.548<y\le\pi$ by \eqref{eq:midbounds}. Lemma~\ref{lem:disktests}
+gives a $v$ with $\pi<\Im v<h$ and $M(v)=E(M(z))$.
+Thus $V(v)>m$. Also $\Re v>-2.2$, for otherwise the inverse step
+from $v$ in \eqref{eq:small} has real part less than $-2.2$ and
+represents $M(z)$, which is impossible since two representatives for
+$M$ differ by a multiple of $J_0$. Here
+$\operatorname{Log}E(M(z))=M(z)$ by \eqref{eq:heightimage}.
+Now \eqref{eq:Vinc} gives $V(v)<m+\pi$, so $j=0$ works.
+
+Suppose $x\le-2.2$. Take the step $t=z^+$ in \eqref{eq:small}.
+If $\Im t<h$, take $v=t$, $j=k$. Lemma~\ref{lem:gaps}(i) gives
+\eqref{eq:window}. If $\Im t\ge h$, then $k\ge1$, since at $k=0$
+one has $y\le\pi$ and $\pi+b+0.1<h$. Now \eqref{eq:Vinc} puts
+$x<-7$, so both steps to $t$ and to $t^+$ have errors below $0.01$.
+Take $v=t^+-J_0$. We have $-0.01<\Im v<b+0.02$.
+As $h\le\Im t<2\pi+0.01$, \eqref{eq:baseparts} gives
+$\Re M(t)\ge a$. Hence $|M(v)|\ge R$ and $\Im v\ge0$ by
+\eqref{eq:basenorm}. Now
+\[
+ 0<\Re v-x<1,\qquad
+ 3.45<y-\Im v<3.8
+\]
+by the two step bounds. Lemma~\ref{lem:gaps}(ii) gives
+$\pi<V(z)-V(v)<2\pi$. This time $j=k-1$ works since
+$M(v)=E^{\circ2}(M(z))$.
+
+\smallskip
+\noindent\textit{The line $\Im q=\pi$, with $k\ge0$.}
+Here $V(z)=m+\pi+2\pi k$, so $x<-2.2$. Take $t=z^-$.
+If $\Im t\ge0$, use $v=t$, $j=k$ and Lemma~\ref{lem:gaps}(i).
+If $\Im t<0$ then $y<b+0.1$. The bound $g_0'\le1.52$ in
+\eqref{eq:Vinc} gives $x<-7$. Take $v=t^-+J_0$. The errors below
+$0.01$ give
+\[
+ 0<x-\Re v<1,\qquad 3.45<\Im v-y<3.8 .
+\]
+In particular $\Im v<h+0.01$. Since $-b-0.01<\Im t<0$,
+$|M(t)|<R$ and $\Re M(v)=\log|M(t)|<a$. Formula \eqref{eq:baseparts}
+forces $\Im v<h$. By Lemma~\ref{lem:gaps}(ii),
+$\pi<V(v)-V(z)<2\pi$. Thus $j=k+1$ works since
+$E^{\circ2}(M(v))=M(z)$.
+
+\smallskip
+\noindent\textit{The line $\Im q=\pi$, with $k=-1$.}
+Now $V(z)=m-\pi$ and $y<0.71$. Lemma~\ref{lem:disktests} gives a
+representative $v$ of $\operatorname{Log}^{\circ2} M(z)$ with
+$\pi<\Im v<h$. Thus $V(v)>m$. If $\Re v>-2.2$, then
+$V(v)<m+\pi$ by \eqref{eq:Vinc}. Otherwise put $t=v^+-J_0$, so
+$M(t)=\operatorname{Log} M(z)$ and $\Re t<-1.63$.
+We have $-\pi+b-0.1<\Im t<0.1$, and $|M(t)|<R$ forces $\Im t<0$.
+The next step $t^+$ represents $M(z)$, so $t^+=z$ since its height
+is in $(-1,2)$ and $0\le y<0.71$. Hence
+$0<x-\Re v<1$ and $0<\Im v-y<4.25$. The last part of
+Lemma~\ref{lem:gaps} gives $V(v)<V(z)+2\pi=m+\pi$.
+In both cases $j=0$ works and $E(M(v))=\operatorname{Log}M(z)$.
+
+This proves strict returns at every regular upper circle point in
+$\HH$. At $w=\pm1$ the real interval overlap proved after
+Proposition~\ref{prop:geo} supplies the interior value. Indeed
+$E(X(-1))$ is strictly between the two endpoint values of $X$, and
+$\log X(1)$ is also strictly between them. Reflection supplies
+the lower half of \eqref{eq:contact}.
+
+\subsection{Tracking the displacement logarithm}
+It remains to show that the equalities at the returns hold with a
+consistent lift of the argument. With $s=s(z)$ introduce
+\[
+ B_1(z)=\operatorname{Log}(2\I b)+z-\I p-\operatorname{Log}(1-s).
+\]
+This is a logarithm of $M(z)-L$ and
+$B_1(z+J_0)=B_1(z)+J_0$. On the upper band use the following
+logarithm of $Z(q)-L$ in the representation \eqref{eq:turn},
+\begin{equation}\label{eq:branchformula}
+ r_k(z)=
+ \begin{cases}
+  B_1(z)+\ell(M(z)),& k=-1,\\[2pt]
+  B_1(z)-\ds\sum_{j=1}^k\ell(E^{\circ j}M(z))-(k+1)J_0,& k\ge0 .
+ \end{cases}
+\end{equation}
+Exponentiation verifies the formulas since all intermediate
+logarithms are principal by \eqref{eq:heightimage} and the estimates
+preceding it. The function $\ell$ in \eqref{eq:ell} continues regularly
+to the positive real axis. On the seam one has
+\[
+ B_1(x+\I h)=B_1(T(x))+\ell(M(T(x)))+J_0.
+\]
+The integer in this identity is determined at $-\infty$, where the
+difference of the two $B_1$ values tends to $J_0-L$ and
+$\ell(M(T(x)))\to-L$. It follows that \eqref{eq:branchformula} agrees
+across changes of representative, including $k=-1$ to $k=0$.
+On the right edge for $0\le\Im q\le\pi$ there are only the two
+indices $0,-1$. At $q=\I\delta$ the formula is
+$B_1(\I(\pi+b))-J_0=\operatorname{Log}(-L)$. Continuity gives the
+principal value everywhere on the diameter.
+
+For a single step $M(v)=E(M(z))$ in the preceding returns one has
+$0\le\Im v-\Im z\le\pi$. This holds by \eqref{eq:small} or, in
+the near case, by $p<\Im z\le\pi<\Im v<h$.
+Consequently
+\[
+ B_1(z)=B_1(v)+\ell(M(v)).
+\]
+Indeed the difference after subtraction is a multiple of $J_0$ whose
+imaginary part lies strictly between $-2\pi$ and $2\pi$, since
+$|\arg(1-s)|<\pi/2$ and $-\pi<\Im\ell<0$.
+The same calculation works on each of the two successive short steps
+before reduction modulo $J_0$. For the wrapped forward step
+$v=t^+-J_0$ this gives
+\[
+ B_1(z)=B_1(v)+\ell(M(t))+\ell(M(v))+J_0 .
+\]
+The extra $J_0$ cancels the change of turn index from $k$ to $k-1$
+in \eqref{eq:branchformula}. The wrapped inverse step is the same
+identity in reverse.
+
+For the return from $k=-1$ use $M(v)=\operatorname{Log}^{\circ2}M(z)$.
+The difference
+$B_1(v)-B_1(z)-\ell(M(z))-\ell(\operatorname{Log}M(z))$
+is a multiple of $J_0$, continuous for $x<0$, $0\le y\le0.71$
+by Lemma~\ref{lem:disktests} and the unique choice $\pi<\Im v<h$.
+At the left end $v=z-2L+J_0+o(1)$ by the two inverse steps, so
+the difference is $J_0$. Inserting it in \eqref{eq:branchformula}
+gives the desired relation for this last case as well. Transport
+by $q=\log W(w)$ now gives the analytic branch $r$ and
+\eqref{eq:branch}. This completes the proof of
+Proposition~\ref{prop:geo}.\hfill$\square$
+
+\section{Formal verification and reproducibility}\label{app:lean}
+
+The accompanying Lean~4 development constructs the polynomial sequence
+and the real Abel chart. The latter is specified by (i)--(iii) in
+\refsec{sec:abel}. The declarations \code{RealAbelChart.eq_kneser}
+and \code{InitialAbel.eq_kneser} prove uniqueness on the disk and
+agreement with a normalized initial-cap solution, respectively. The
+identification of this classical specification with the terminology
+of \cite{K,TK} is explained in \refsec{sec:abel}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.395\linewidth}p{.56\linewidth}@{}}
+\toprule
+Statement & Declaration in the namespace \code{FiniteJulia}\\
+\midrule
+Finite existence and uniqueness & \code{julia_existsUnique}\\
+Rationality & \code{JuliaSystem.rational}\\
+Big-$O$ equivalence & \code{juliaSystem_iff_bigO}\\
+Geometry of the two charts & \code{Preprint.geometry}\\
+Bound for the two traces & \code{LiftedCharts.uniform_edge_bound}\\
+Vanishing at the tip & \code{TipZoom.vanish}\\
+Selection of the normalized germ & \code{WeldSystem.core_unique}\\
+Neighborhood, interval, coefficients & \code{julia_kneser_limits}\\
+Arbitrary finite-system solutions & \code{finite_julia_neighborhood_convergence}\\
+Limit of the normalizing integral & \code{Reconstruction.normalization_limit}\\
+Inverse and recurrence & \code{Reconstruction.identifies_Kneser}\\
+Reconstructed real tetration & \code{Reconstruction.finite_julia_tetration}\\
+Growth and angular divergence & \code{finite_julia_angular_divergence}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The conclusions of Theorems~\ref{thm:interval} and \ref{thm:tetration}
+are in \file{Interval} and \file{Preprint/Tetration} under
+\code{lean/FiniteJulia}. For an arbitrary sequence supplied by a
+solver, the only input in positive degree is \eqref{eq:finite}, with
+big-$O$ on a punctured neighborhood. The formal inverse is defined by
+choice. Eventual existence and uniqueness of the root in $[0,1]$ and
+positivity of the denominator are included in the theorem. The
+specification of the limiting function gives $T(0)=1$, the recurrence
+for all $h>-2$, and $T(h)\in[0,1]$, $A(T(h))=h$ for $-1\le h\le0$.
+
+\subsection{Relation between the two proofs}
+The paper reorganizes the proof for exposition. The formal dependency
+order differs in several places.
+\begin{itemize}
+\item In Appendix~\ref{app:construction} we used the double of the
+filled strip to obtain $F$. The formal construction solves a harmonic
+angle problem and integrates the derivative in \file{StripHarmonic},
+\file{AngleJump}, \file{AngleIntegration} and \file{StripExistence}.
+The precise return estimates are in \file{StripReturns},
+\file{StripCentralContact}, \file{StripLowContact} and
+\file{StripBranchContact}. The analytic unit in \eqref{eq:form}
+is obtained in \file{LiftNormalForm}.
+\item The argument here applies rigidity first at normalization zero,
+then at one. The formal proof obtains \eqref{eq:vanish} from an
+independent real interval bound and analytic continuation in
+\file{EdgeVanishing}. It invokes the normalized rigidity theorem
+after the weighted bound. It uses ultrafilters for compactness and
+an interior-strip regularization in \file{TipCoercivity}.
+\item The formal proof of Theorem~\ref{thm:growth} uses the independent
+argument in \file{CriticalGrowth}, \file{WeldingObstruction} and
+\file{JuliaAngles}. The qualitative passage to the inverse is proved
+by uniform continuity and separation of inverse values. The explicit
+stability constant in \eqref{eq:stability} is an additional estimate
+in this paper.
+\end{itemize}
+
+\subsection{Checking the sources}
+The distribution pins Lean~4.24.0 and the Mathlib revision in
+\code{lake-manifest.json}. After installing the toolchain and fetching
+the pinned dependencies, run \code{sh preprint/check.sh} from the
+source root. This builds the library with both supplements, prints
+theorem types and axiom dependencies, and replays the project
+declarations in the kernel starting from their external imports.
+The combined replay checked 5,237 declarations, including 4,407
+theorems, from 362 modules. It reported no project axioms and skipped
+four generated unsafe runtime definitions. The principal theorem
+dependencies are \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. No arithmetic conjecture or numerical experiment
+is an input to the convergence proof.
+
+\paragraph{Scope of the result.}
+The theorems establish convergence in exact arithmetic. They supply
+neither a degree cutoff for a prescribed accuracy nor a proof of a
+harmonic extrapolation law. Conditioning of the finite linear solve,
+quadrature error and finite-precision inversion are separate questions.
+
+\paragraph{Disclosure.}
+OpenAI Codex assisted with the mathematical arguments, the Lean
+formalization and preparation of this manuscript. The kernel checks
+apply to the formal declarations. The mathematical exposition is a
+separate presentation of the results.
+
+\begin{thebibliography}{99}
+\bibitem{Forster}
+O.~Forster,
+\emph{Lectures on Riemann Surfaces},
+Graduate Texts in Mathematics \textbf{81}, Springer, New York, 1981.
+\DOI{10.1007/978-1-4612-5961-9}.
+
+\bibitem{K}
+H.~Kneser,
+Reelle analytische L\"osungen der Gleichung $\varphi(\varphi(x))=\ee^x$
+und verwandter Funktionalgleichungen,
+\emph{J. Reine Angew. Math.} \textbf{187} (1950), 56--67.
+\DOI{10.1515/crll.1950.187.56}.
+
+\bibitem{Pau}
+W.~Paulsen,
+Finding the natural solution to $f(f(x))=\exp(x)$,
+\emph{Korean J. Math.} \textbf{24} (2016), 81--106.
+\DOI{10.11568/kjm.2016.24.1.81}.
+
+\bibitem{PC}
+W.~Paulsen and S.~Cowgill,
+Solving $F(z+1)=b^{F(z)}$ in the complex plane,
+\emph{Adv. Comput. Math.} \textbf{43} (2017), 1261--1282.
+\DOI{10.1007/s10444-017-9524-1}.
+
+\bibitem{TK}
+H.~Trappmann and D.~Kouznetsov,
+Uniqueness of holomorphic Abel functions at a complex fixed point pair,
+\emph{Aequationes Math.} \textbf{81} (2011), 65--76.
+\DOI{10.1007/s00010-010-0021-6}.
+\end{thebibliography}
+\end{document}

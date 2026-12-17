@@ -1,0 +1,10 @@
+/.lake/
+/.elan/
+
+/lean/Arithmetic/.lake/
+
+# Generated plates and local preprint distribution
+/preprint/welding.pdf
+/preprint/tip-bands.pdf
+/output/pdf/*.pdf
+/output/pdf/*-source.zip
