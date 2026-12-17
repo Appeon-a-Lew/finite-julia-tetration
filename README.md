@@ -1,6 +1,8 @@
 # Kneser's Tetration from Finite Julia Systems
 
-[Preprint](preprint/finite-julia-tetration.tex) · [Proof guide](docs/proof-guide.md) · [Lean library](lean/FiniteJulia.lean) · [Reproducibility](preprint/README.md)
+[![DOI 10.5281/zenodo.25332789](https://zenodo.org/badge/DOI/10.5281/zenodo.25332789.svg)](https://doi.org/10.5281/zenodo.25332789)
+
+[Published preprint](https://zenodo.org/records/25332789) · [PDF](https://zenodo.org/records/25332789/files/finite-julia-tetration.pdf) · [Lean formalization](lean/FiniteJulia.lean) · [Proof guide](docs/proof-guide.md) · [LaTeX source](preprint/finite-julia-tetration.tex) · [Reproducibility](preprint/README.md)
 
 **The finite Julia polynomials converge to the normalized Kneser field near
 $[0,1]$.** Integrating their reciprocals, normalizing and inverting gives
