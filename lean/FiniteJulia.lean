@@ -16,6 +16,7 @@ import FiniteJulia.Preprint.Tetration
 import FiniteJulia.Systems.AdjacentMinors
 import FiniteJulia.Systems.InverseBounds
 import FiniteJulia.Winding.StripExponent
+import FiniteJulia.OpenQuestions
 
 /-!
 # Kneser's Tetration from Finite Julia Systems
